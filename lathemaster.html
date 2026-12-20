@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LatheMaster Pro — Woodturning leg design &amp; template</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#1d2530;background:#e9edf2}
+button,select,input{font:inherit}
+button{cursor:pointer;border:1px solid #c9d2dc;background:#fff;border-radius:6px;padding:5px 9px;color:#1d2530}
+button:hover{border-color:#8aa1b8}
+button.primary{background:#1f5fa8;border-color:#1f5fa8;color:#fff;font-weight:600;width:100%;padding:9px}
+button.primary:hover{background:#174d8a}
+input,select{border:1px solid #c9d2dc;border-radius:6px;padding:5px 7px;background:#fff;width:100%;min-width:0}
+input:focus,select:focus{outline:2px solid #1f5fa855;border-color:#1f5fa8}
+label{display:block;font-size:11px;font-weight:600;color:#5b6878;text-transform:uppercase;letter-spacing:.04em;margin:10px 0 4px}
+#app{display:grid;grid-template-columns:var(--lw,340px) 1fr var(--rw,340px);height:100vh}
+aside{background:#fff;display:flex;flex-direction:column;min-height:0;border-right:1px solid #d5dce4}
+#right{border-right:0;border-left:1px solid #d5dce4;overflow:auto;padding:14px 16px}
+header{display:flex;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid #e3e8ee}
+header .logo{width:34px;height:34px;border-radius:8px;background:#1f5fa8;color:#fff;display:grid;place-items:center;font-size:20px}
+header b{display:block;font-size:14px}header small{color:#6b7787}
+.tabs{display:flex;gap:2px}
+#ltabs{border-bottom:1px solid #e3e8ee;padding:0 8px}
+#ltabs button,#vtabs button{border:0;border-radius:0;background:none;padding:9px 12px;color:#6b7787;font-weight:600;border-bottom:2px solid transparent}
+#ltabs button.on,#vtabs button.on{color:#1f5fa8;border-bottom-color:#1f5fa8}
+.pane{padding:6px 16px 16px;overflow:auto;flex:1;min-height:0}
+.hidden{display:none!important}
+.segbtn{display:flex;flex-wrap:wrap;gap:4px}
+.segbtn button{flex:1}
+.segbtn button.on{background:#e6effa;border-color:#1f5fa8;color:#1f5fa8;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row{display:flex;gap:6px;align-items:center;margin-top:10px}
+.row>*{flex:1}
+.hint{color:#6b7787;font-size:12px}
+.chk{display:flex;gap:6px;align-items:center;text-transform:none;font-size:13px;color:#1d2530;letter-spacing:0}
+label.sm{text-transform:none;letter-spacing:0;font-weight:500;font-size:11.5px;margin:4px 0 3px}
+label small.opt{text-transform:none;letter-spacing:0;font-weight:400;color:#8a95a3}
+#specs ol.steps{padding-left:20px;margin:4px 0}#specs ol.steps>li{margin:0 0 8px}
+#specs .tool{display:block;color:#7b3fb5;font-size:11.5px}
+#specs ul.sub{padding-left:16px;margin:4px 0 0}#specs ul.sub li{margin:0 0 4px;font-size:12.5px}
+#specs ul.plain{padding-left:16px;margin:4px 0}#specs ul.plain li{margin:0 0 4px}
+#traceUI{position:absolute;inset:0;z-index:8;background:#1d2530;color:#e8eef5;display:flex;flex-direction:column}
+#traceUI .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#121820;font-size:13px}
+#traceUI .bar b{color:#ffcf7a}
+#traceUI canvas{flex:1;min-height:0;width:100%;cursor:crosshair;touch-action:none}
+#traceUI select,#traceUI button{width:auto}
+.chk input{width:auto}
+#segs{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.sg{border:1px solid #d5dce4;border-radius:8px;padding:6px 8px;background:#fafbfc}
+.sg.on{border-color:#e08a1e;box-shadow:0 0 0 2px #e08a1e33;background:#fff}
+.sgh{display:flex;gap:4px;align-items:center}
+.sgh .num{font:600 11px ui-monospace,Menlo,monospace;color:#6b7787;width:20px}
+.sgh select{width:92px;flex:none}
+.sgh button{padding:3px 6px;flex:none}
+.sgb{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.sgb label{margin:4px 0 0;font-size:10px}
+.sgb input{font-family:ui-monospace,Menlo,monospace;font-size:12px;padding:3px 5px}
+.pos{font:11px ui-monospace,Menlo,monospace;color:#7a8696;margin-top:3px}
+#addbar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px}
+#addbar button{font-size:12px}
+#center{display:flex;flex-direction:column;min-width:0;min-height:0}
+.toolbar{display:flex;gap:6px;align-items:center;padding:6px 10px;background:#fff;border-bottom:1px solid #d5dce4;flex-wrap:wrap}
+.toolbar .sp{flex:1}
+.toolbar select{width:auto}
+#views{flex:1;position:relative;min-height:0}
+#drawWrap,#gl{position:absolute;inset:0;width:100%;height:100%}
+#drawWrap.blue{background:#0d2b4a;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:24px 24px}
+#drawWrap.paper{background:#fbfaf6}
+#svg{width:100%;height:100%;display:block;cursor:crosshair;user-select:none}
+#gl{cursor:grab;background:#f2f2ee}
+#status{padding:5px 12px;font:12px ui-monospace,Menlo,monospace;background:#fff;border-top:1px solid #d5dce4;color:#4a5563;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lock.on,#snapN.on{background:#e08a1e;border-color:#e08a1e;color:#fff;font-weight:600}
+#hintDraw{position:absolute;left:10px;right:10px;bottom:8px;font-size:11.5px;color:#9cc2e6;pointer-events:none;text-shadow:0 1px 2px #0008}
+#drawWrap.paper~#hintDraw{color:#5b6878;text-shadow:none}
+#tip{position:absolute;background:#111c;color:#fff;font:12px ui-monospace,Menlo,monospace;padding:4px 7px;border-radius:5px;pointer-events:none;white-space:nowrap;z-index:5}
+#ctx{position:absolute;z-index:6;background:#fff;border:1px solid #c9d2dc;border-radius:8px;box-shadow:0 8px 24px #0003;padding:5px;width:230px;display:flex;flex-direction:column;gap:2px}
+#ctx button{border:0;text-align:left;padding:6px 8px;border-radius:5px;background:none}
+#ctx button:hover{background:#e6effa}
+#ctx .danger{color:#b3261e}
+#ctx .mh{font-size:11px;color:#6b7787;padding:4px 8px 2px}
+#ctx .mt{display:flex;flex-wrap:wrap;gap:2px;padding:0 4px 4px}
+#ctx .mt button{border:1px solid #d5dce4;padding:3px 7px;font-size:12px}
+#hint3d{position:absolute;left:12px;bottom:10px;color:#6b7787;font-size:12px;pointer-events:none}
+#specs h2{margin:0;font-size:17px}
+#specs .sub{color:#6b7787;margin-bottom:8px}
+#specs h3{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#5b6878;margin:16px 0 6px;border-bottom:1px solid #e3e8ee;padding-bottom:4px}
+#specs h3 small{text-transform:none;font-weight:400;color:#8a95a3}
+table{border-collapse:collapse;width:100%}
+.kv td{padding:3px 0;vertical-align:top}.kv td:first-child{color:#6b7787;width:42%}
+.st th{font-size:10px;text-transform:uppercase;color:#6b7787;text-align:left;padding:3px 4px;border-bottom:1px solid #e3e8ee}
+.st td{white-space:nowrap;padding:3px 4px;font:12px ui-monospace,Menlo,monospace;border-bottom:1px solid #f0f2f5}
+.st td:last-child{font-family:inherit;font-size:12px;color:#4a5563}
+.st tr.on td{background:#fdf1e1}
+.warn{background:#fff6e5;border:1px solid #f1c57a;border-radius:6px;padding:6px 8px;color:#7a4b00;font-size:12px;margin:8px 0}
+.lib{border:1px solid #d5dce4;border-radius:8px;padding:8px;margin-top:6px;display:flex;gap:6px;align-items:center}
+.lib div{flex:1;min-width:0}.lib b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lib small{color:#6b7787}
+label.btn{display:inline-block;margin:0;text-transform:none;font-size:13px;font-weight:400;letter-spacing:0;color:#1d2530;border:1px solid #c9d2dc;border-radius:6px;padding:5px 9px;text-align:center;cursor:pointer;background:#fff}
+#svg,#gl{touch-action:none}
+#specsPane{position:absolute;inset:0;overflow:auto;background:#fff;padding:14px 16px}
+#mnav{display:none}
+#exportGroup{display:contents}
+#expToggle{display:none}
+body[data-layout=desk] #vtabs [data-v=specs]{display:none}
+/* per-panel hide/show: a hidden panel shrinks to a thin rail you click to bring it back */
+/* sidebar toggles in the style of the Claude app: borderless panel icon, soft grey on hover.
+   Closing a panel removes it fully; the same icon then sits at that edge of the toolbar to reopen it. */
+#right{position:relative}
+#app{transition:grid-template-columns .2s ease}
+.ptog{flex:none;width:30px;height:30px;min-height:0;padding:0;border:0;border-radius:8px;background:transparent;color:#6b7787;cursor:pointer;display:inline-grid;place-items:center}
+.ptog svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ptog:hover{background:#eceff3;color:#1d2530}
+.ptog:active{background:#e2e6eb}
+#hideL{margin-left:auto}
+#hideR{position:absolute;top:8px;right:8px;z-index:2}
+#right #specs{padding-right:26px}
+#showL,#showR{display:none}
+body.noleft:not([data-layout=phone]){--lw:0px}
+body.noleft:not([data-layout=phone]) #left{overflow:hidden;border:0}
+body.noleft:not([data-layout=phone]) #showL{display:inline-grid}
+body[data-layout=desk].noright{--rw:0px}
+body[data-layout=desk].noright #right{overflow:hidden;border:0;padding:0}
+body[data-layout=desk].noright #showR{display:inline-grid;margin-left:auto}
+/* tablet: setup panel + main view; specs become a view tab */
+@media (max-width:1100px){#app{grid-template-columns:var(--lw,300px) 1fr}#right{display:none}}
+@media (max-width:760px){.ptog{display:none!important}}
+/* phone: one full-screen panel at a time, bottom navigation */
+@media (max-width:760px){
+  #app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100dvh}
+  #left,#center{grid-row:1;grid-column:1;border-right:0}
+  body[data-mp=design] #center{display:none}
+  body:not([data-mp=design]) #left{display:none}
+  #mnav{display:flex;grid-row:2;grid-column:1;background:#fff;border-top:1px solid #d5dce4;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  #mnav button{flex:1;border:0;background:none;padding:8px 2px;font-size:12px;font-weight:600;color:#6b7787;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+  #mnav button span{font-size:19px;line-height:1}
+  #mnav button.on{color:#1f5fa8;background:#e6effa}
+  #vtabs{display:none}
+  #expToggle{display:inline-block}
+  #exportGroup{display:none}
+  body.expopen #exportGroup{display:flex;flex-wrap:wrap;gap:4px;width:100%}
+  body.expopen #expToggle{background:#e6effa;border-color:#1f5fa8}
+  header{padding:10px 12px}
+  .pane{padding:4px 12px 14px}
+  input,select{font-size:16px}
+  .sgb{grid-template-columns:repeat(2,1fr)}
+  .sgh input[data-f=name]{min-width:60px}
+  .toolbar{gap:4px;padding:5px 6px}
+  .toolbar button,.toolbar select{font-size:13px;padding:5px 7px}
+  #hintDraw{font-size:11px;bottom:4px}
+  #status{font-size:11px}
+  #ctx{width:240px}
+  #ctx button{padding:10px 8px}
+}
+@media (pointer:coarse){button{min-height:34px}.sgh button{min-width:32px}}
+</style>
+</head>
+<body>
+<div id="app">
+<aside id="left">
+  <header><div class="logo">◎</div><div><b>LatheMaster Pro</b><small>Woodturning leg design &amp; template · works offline</small></div><button class="ptog" id="hideL" title="Close Design panel" aria-label="Close Design panel"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></header>
+  <nav class="tabs" id="ltabs"><button data-t="setup" class="on">Setup</button><button data-t="profile">Profile</button><button data-t="library">Library</button></nav>
+  <section id="t-setup" class="pane">
+    <label>Furniture</label><div class="segbtn" id="ftype"></div>
+    <label>Style</label><select id="style"></select>
+    <label>Units</label><div class="segbtn" id="units"><button data-u="in">inches</button><button data-u="mm">millimetres</button></div>
+    <div class="grid2">
+      <div><label>Overall length</label><input id="H" type="number" step="any" min="0"></div>
+      <div><label>Stock (square side)</label><input id="D" type="number" step="any" min="0"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="tenon"> Top tenon (included in overall length)</label>
+    <div class="grid2" id="tenonRow">
+      <div><label>Tenon length</label><input id="tenonLen" type="number" step="any" min="0"></div>
+      <div><label>Tenon Ø</label><input id="tenonDia" type="number" step="any" min="0"></div>
+    </div>
+    <div class="grid2">
+      <div><label>Wood</label><select id="wood"></select></div>
+      <div><label>Quantity</label><input id="qty" type="number" min="1" step="1"></div>
+    </div>
+    <label>Your lathe <small class="opt">(optional: leave blank to skip the check)</small></label>
+    <div class="grid2" style="margin-top:0">
+      <div><label class="sm">Between centres</label><input id="latheL" type="number" step="any" min="0" placeholder="not set"></div>
+      <div><label class="sm">Swing</label><input id="latheSwing" type="number" step="any" min="0" placeholder="not set"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="apron"> Aprons / rails join the square (show mortises)</label>
+    <div id="apronRow" class="hidden">
+      <div class="grid2" style="margin-top:0">
+        <div><label class="sm">Apron height</label><input id="apronH" type="number" step="any" min="0"></div>
+        <div><label class="sm">Apron thickness</label><input id="apronT" type="number" step="any" min="0"></div>
+        <div><label class="sm">Setback from leg face</label><input id="apronSet" type="number" step="any" min="0"></div>
+        <div><label class="sm">Down from top of square</label><input id="apronTop" type="number" step="any" min="0"></div>
+      </div>
+      <div class="row"><button id="fitSq" title="Make the square long enough for the apron plus a small reveal below it">Fit square to apron</button></div>
+    </div>
+    <label>Variation (1 = classic proportions)</label>
+    <div class="row" style="margin-top:0"><input id="seed" type="number" min="1" step="1"><button id="dice" title="Random variation" style="flex:none">🎲 Vary</button></div>
+    <div style="margin-top:14px"><button class="primary" id="gen">Generate profile</button></div>
+    <p class="hint" id="genHint">Profiles are built from turning rules in this page. Same inputs + variation number = same profile. Edit any segment on the Profile tab.</p>
+  </section>
+  <section id="t-profile" class="pane hidden">
+    <label>Design name</label><input id="dname">
+    <div id="segs"></div>
+    <label>Insert segment (after highlighted)</label>
+    <div id="addbar"></div>
+    <div class="row"><button id="scaleH">Scale lengths to overall</button><button id="undo">Undo</button></div>
+    <div class="row"><button id="traceBtn" title="Load a photo of a leg and turn its outline into segments">📷 Trace from photo…</button><input type="file" id="traceFile" accept="image/*" hidden></div>
+    <label class="chk hidden" id="tracePhotoRow"><input type="checkbox" id="tracePhoto" checked> Show traced photo behind the drawing</label>
+  </section>
+  <section id="t-library" class="pane hidden">
+    <div style="margin-top:10px"><button class="primary" id="save">Save current design</button></div>
+    <div id="lib"></div>
+    <div class="row"><button id="expJ">Export library (JSON)</button><label class="btn">Import JSON<input type="file" id="impJ" accept=".json,application/json" hidden></label></div>
+  </section>
+</aside>
+<main id="center">
+  <div class="toolbar">
+    <button class="ptog" id="showL" title="Open Design panel" aria-label="Open Design panel"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
+    <nav class="tabs" id="vtabs"><button data-v="draw" class="on">Drawing</button><button data-v="3d">3D</button><button data-v="specs">Specs</button></nav>
+    <span id="drawTools"><button id="lock" title="Lock or unlock editing directly on the drawing">🔒 Locked</button> <button id="snapN" title="While dragging a diameter, snap it to the diameter on the other side of the joint so the transition has no step (Alt: no snap)">⇔ Snap Ø on</button><button id="theme">Paper</button> <button id="fit">Fit</button></span>
+    <span class="sp"></span>
+    <button id="expToggle">⬇ Export</button>
+    <span id="exportGroup"><button id="xsvg">SVG</button><button id="xdxf">DXF</button><button id="xplt" title="HPGL file for pen plotters and cutters (1:1)">PLT</button>
+    <select id="pdfmode" title="PDF layout"><option value="fit">PDF: drawing, fit to page</option><option value="template">PDF: full-size template (tiled sheets)</option><option value="full">PDF: full size on one long page</option><option value="plotter">PDF: plotter roll, 1:1 one sheet</option></select>
+    <select id="paper" title="Paper size for the template"><option value="Letter">Letter</option><option value="A4">A4</option></select>
+    <select id="roll" class="hidden" title="Plotter roll width"><option value="17">17 in / 432 mm roll</option><option value="24" selected>24 in / 610 mm roll</option><option value="36">36 in / 914 mm roll</option><option value="42">42 in / 1067 mm roll</option><option value="44">44 in / 1118 mm roll</option></select>
+    <button id="xpdf">PDF</button><button id="xprint" class="primary" style="width:auto;padding:5px 10px">🖨 Print template</button><button id="xpng" class="hidden">PNG</button></span>
+    <button class="ptog" id="showR" title="Open Specs panel" aria-label="Open Specs panel"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg></button>
+  </div>
+  <div id="views">
+    <div id="drawWrap" class="blue"><svg id="svg" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif"></svg></div>
+    <canvas id="gl" class="hidden"></canvas>
+    <div id="hint3d" class="hidden">Drag to rotate · scroll or pinch to zoom</div>
+    <div id="hintDraw">Drag <b>●</b> on the outline to change a diameter · <b>◆</b> or a shoulder line to move it (Shift: change total) · right-click for split / insert / type · Alt: no snap · Esc: cancel drag · Del: delete highlighted · ⌘/Ctrl+Z: undo · scroll: zoom · drag empty space: pan</div>
+    <div id="specsPane" class="hidden"></div>
+    <div id="traceUI" class="hidden">
+      <div class="bar"><span id="traceMsg">Click the <b>centre of the top end</b> of the leg in the photo.</span></div>
+      <canvas id="traceCv"></canvas>
+      <div class="bar">
+        <label class="chk" style="margin:0;color:#e8eef5">Detail <select id="traceTol"><option value=".0012">Fine</option><option value=".0025" selected>Normal</option><option value=".005">Smooth</option></select></label>
+        <button id="traceReset">Pick ends again</button><button id="traceRun" class="primary" disabled>Trace</button><button id="traceUse" class="primary" disabled>Use this profile</button><button id="traceCancel">Cancel</button>
+      </div>
+    </div>
+    <div id="tip" class="hidden"></div>
+    <div id="ctx" class="hidden"></div>
+  </div>
+  <div id="status"></div>
+</main>
+<aside id="right"><button class="ptog" id="hideR" title="Close Specs panel" aria-label="Close Specs panel"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg></button><div id="specs"></div></aside>
+<nav id="mnav"><button data-m="design"><span>✏️</span>Design</button><button data-m="draw"><span>📐</span>Drawing</button><button data-m="3d"><span>🧊</span>3D</button><button data-m="specs"><span>📋</span>Specs</button></nav>
+</div>
+
+<script>
+'use strict';
+/* ============================ CORE (no DOM) ============================ */
+const TAU = Math.PI * 2;
+const lerp = (a, b, t) => a + (b - a) * t;
+const uid = () => Math.random().toString(36).slice(2, 9);
+const SEG_TYPES = ['Square', 'Cylinder', 'Taper', 'Bead', 'Cove', 'Vase'];
+const XL = { Bead: 'Peak Ø', Cove: 'Bottom Ø', Vase: 'Belly Ø' };
+// earlywood / latewood colour (sRGB 0-1), density kg/m3, growth rings per inch
+const WOODS = {
+  'Maple': { a: [.94, .82, .64], b: [.82, .66, .46], d: 705, f: 7 },
+  'White Oak': { a: [.82, .67, .47], b: [.60, .45, .28], d: 755, f: 5 },
+  'Red Oak': { a: [.86, .64, .49], b: [.64, .41, .30], d: 700, f: 5 },
+  'Walnut': { a: [.50, .35, .24], b: [.30, .19, .13], d: 610, f: 6 },
+  'Cherry': { a: [.80, .50, .33], b: [.60, .32, .20], d: 560, f: 8 },
+  'Mahogany': { a: [.66, .35, .23], b: [.47, .22, .14], d: 545, f: 6 },
+  'Ash': { a: [.91, .82, .66], b: [.70, .58, .42], d: 675, f: 4 },
+  'Beech': { a: [.89, .73, .57], b: [.76, .58, .42], d: 720, f: 9 },
+  'Pine': { a: [.94, .81, .59], b: [.78, .54, .31], d: 450, f: 3 }
+};
+// default overall length, stock; pommel length as fraction of length
+const FURN = {
+  Table: { in: [29, 3], mm: [735, 76], pom: .18 },
+  Chair: { in: [17.5, 1.75], mm: [445, 45], pom: .16 },
+  Stool: { in: [24, 1.75], mm: [610, 45], pom: .10 },
+  Sofa: { in: [6, 2.5], mm: [150, 64], pom: 0 },
+  Cabinet: { in: [5, 2.5], mm: [127, 64], pom: 0 }
+};
+// [type, length share, start Ø, end Ø, extreme Ø, name]  (Ø as fraction of stock)
+const STYLES = {
+  Colonial: [['Cylinder', .012, .9, .9, 0, 'Fillet'], ['Bead', .035, .82, .82, .96, 'Bead'], ['Cove', .05, .8, .62, .56, 'Cove'], ['Bead', .028, .64, .64, .76, 'Bead'], ['Taper', .5, .72, .46, 0, 'Taper'], ['Bead', .022, .47, .47, .58, 'Ring'], ['Cylinder', .012, .48, .48, 0, 'Fillet'], ['Bead', .06, .46, .40, .64, 'Ball foot'], ['Cylinder', .02, .4, .4, 0, 'Toe']],
+  Shaker: [['Cove', .03, .96, .8, .76, 'Shoulder cove'], ['Taper', .85, .8, .5, 0, 'Taper'], ['Cylinder', .01, .5, .5, 0, 'Toe']],
+  Victorian: [['Bead', .025, .9, .9, 1, 'Collar bead'], ['Cove', .035, .88, .6, .55, 'Cove'], ['Bead', .02, .62, .62, .74, 'Bead'], ['Vase', .16, .6, .5, .95, 'Vase'], ['Bead', .02, .52, .52, .66, 'Ring'], ['Cove', .03, .55, .55, .42, 'Cove'], ['Bead', .02, .52, .52, .66, 'Ring'], ['Taper', .3, .62, .42, 0, 'Taper'], ['Bead', .018, .44, .44, .56, 'Ring'], ['Bead', .07, .44, .38, .7, 'Ball foot'], ['Cylinder', .02, .38, .38, 0, 'Toe']],
+  Farmhouse: [['Cylinder', .012, .92, .92, 0, 'Fillet'], ['Bead', .045, .85, .85, 1, 'Big bead'], ['Cove', .04, .82, .68, .64, 'Cove'], ['Cylinder', .012, .7, .7, 0, 'Fillet'], ['Taper', .22, .82, .74, 0, 'Upper column'], ['Bead', .03, .74, .74, .88, 'Mid bead'], ['Taper', .3, .74, .58, 0, 'Lower taper'], ['Bead', .025, .58, .58, .7, 'Ring'], ['Taper', .12, .6, .5, 0, 'Foot taper'], ['Cylinder', .015, .5, .5, 0, 'Toe']],
+  Modern: [['Cylinder', .06, .92, .92, 0, 'Collar'], ['Cove', .012, .92, .92, .82, 'Groove'], ['Taper', .9, .9, .5, 0, 'Taper'], ['Cylinder', .02, .5, .5, 0, 'Toe']],
+  Minimalist: [['Taper', .97, .95, .6, 0, 'Taper'], ['Taper', .03, .6, .54, 0, 'Chamfer']],
+  Industrial: [['Cylinder', .05, .95, .95, 0, 'Collar'], ['Cove', .012, .95, .95, .8, 'Groove'], ['Cylinder', .03, .95, .95, 0, 'Band'], ['Cylinder', .012, .75, .75, 0, 'Neck'], ['Cylinder', .55, .75, .75, 0, 'Column'], ['Cove', .012, .75, .75, .62, 'Groove'], ['Cylinder', .25, .75, .75, 0, 'Column'], ['Cylinder', .04, .88, .88, 0, 'Foot collar'], ['Taper', .03, .88, .7, 0, 'Chamfer']]
+};
+
+let S = null; // current design state
+
+function defaults() {
+  return { name: '', type: 'Table', style: 'Colonial', unit: 'in', H: 29, D: 3, wood: 'Maple', seed: 1, qty: 4,
+    tenon: false, tenonLen: 1, tenonDia: .75, segs: [], edited: false,
+    latheL: 0, latheSwing: 0, // 0 = not set: no lathe checks
+    apron: false, apronH: null, apronT: null, apronSet: null, apronTop: 0 }; // null = default for the furniture type
+}
+// apron/rail defaults (inches): rail height, thickness, setback from the leg face
+const APRON = { Table: [4.5, .75, .25], Chair: [2.5, .75, .125], Stool: [2, .75, .125] };
+const U = () => S.unit;
+const gr = x => U() === 'in' ? Math.round(x * 64) / 64 : Math.round(x * 2) / 2;
+const fmt = x => U() === 'in' ? (+x).toFixed(3) : (+x).toFixed(1);
+const r4 = x => +(+x).toFixed(4);
+function frac(x) {
+  if (U() !== 'in') return '';
+  const n = Math.round(x * 64), w = Math.floor(n / 64);
+  let r = n - w * 64, d = 64;
+  if (!r) return w + '"';
+  while (r % 2 === 0) { r /= 2; d /= 2; }
+  return (w ? w + '-' : '') + r + '/' + d + '"';
+}
+function rng(seed) {
+  let a = (seed >>> 0) || 1;
+  return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+const mkSeg = (type, len, d0, d1, dx, name) => ({ id: uid(), type, name, len, d0, d1, dx: dx || 0 });
+
+/* Rule-based profile generator: deterministic for a given (style, type, size, seed). */
+function generate() {
+  const R = rng(S.seed), J = S.seed !== 1, D = S.D, H = S.H;
+  const out = []; let fixed = 0;
+  if (S.tenon && S.tenonLen > 0) {
+    const tl = gr(S.tenonLen), td = gr(Math.min(S.tenonDia, D));
+    out.push(mkSeg('Cylinder', tl, td, td, 0, 'Tenon')); fixed += tl;
+  }
+  const pf = FURN[S.type].pom;
+  if (pf > 0) {
+    const pl = gr(H * pf * (J ? 1 + (R() - .5) * .25 : 1));
+    out.push(mkSeg('Square', pl, D, D, 0, 'Pommel (square)')); fixed += pl;
+  }
+  const rest = H - fixed;
+  if (rest <= 0) { S.segs = out; return false; }
+  const tpl = STYLES[S.style];
+  const full = J ? 1 + (R() - .5) * .12 : 1;
+  const lens = tpl.map(e => e[1] * (J ? 1 + (R() - .5) * .35 : 1));
+  const sum = lens.reduce((a, b) => a + b, 0);
+  const cl = v => Math.min(.97, Math.max(.25, v * full));
+  const startIdx = out.length;
+  tpl.forEach((e, i) => {
+    const [t, , a, b, x, n] = e;
+    const d0 = cl(a) * D, d1 = cl(b) * D;
+    let dx = x * D * full * (J ? 1 + (R() - .5) * .06 : 1);
+    if (t === 'Bead' || t === 'Vase') dx = Math.min(D, Math.max(dx, Math.max(d0, d1) + .02 * D));
+    if (t === 'Cove') dx = Math.max(.2 * D, Math.min(dx, Math.min(d0, d1) - .04 * D));
+    out.push(mkSeg(t, rest * lens[i] / sum, gr(d0), gr(d1), t in XL ? gr(dx) : 0, n));
+  });
+  // A bead or cove needs length >= 2.2 x its depth to stay a clean arc (no undercut).
+  // Borrow the missing length from tapers/columns; if there is not enough, make the curve shallower.
+  const gen = out.slice(startIdx);
+  const depth = s => s.type === 'Bead' ? (s.dx - Math.max(s.d0, s.d1)) / 2 : s.type === 'Cove' ? (Math.min(s.d0, s.d1) - s.dx) / 2 : 0;
+  const curves = gen.filter(s => depth(s) > 0), donors = gen.filter(s => s.type === 'Taper' || (s.type === 'Cylinder' && s.len > rest * .1));
+  const need = curves.reduce((a, s) => a + Math.max(0, 2.2 * depth(s) - s.len), 0);
+  const avail = donors.reduce((a, s) => a + s.len * .6, 0);
+  const take = Math.min(need, avail);
+  if (need > 0) {
+    curves.forEach(s => { s.len += Math.max(0, 2.2 * depth(s) - s.len) * take / need; });
+    const dl = donors.reduce((a, s) => a + s.len, 0);
+    donors.forEach(s => { s.len -= take * s.len / dl; });
+  }
+  curves.forEach(s => {
+    const maxDepth = s.len / 2.2;
+    if (depth(s) > maxDepth) s.dx = s.type === 'Bead' ? Math.max(s.d0, s.d1) + 2 * maxDepth : Math.min(s.d0, s.d1) - 2 * maxDepth;
+  });
+  for (let i = startIdx; i < out.length; i++) out[i].len = Math.max(gr(out[i].len), U() === 'in' ? 1 / 64 : .5);
+  // absorb rounding remainder in the longest generated segment so total == H exactly
+  const tot = out.reduce((a, s) => a + s.len, 0);
+  let li = startIdx; for (let i = startIdx; i < out.length; i++) if (out[i].len > out[li].len) li = i;
+  out[li].len = +(out[li].len + (H - tot)).toFixed(6);
+  S.segs = out;
+  S.name = `${S.style} ${S.type.toLowerCase()} leg` + (J ? ` v${S.seed}` : '');
+  S.edited = false;
+  return true;
+}
+
+/* Circle through three points [x,y]; returns n+1 samples from a to c passing b. */
+function arc3(a, b, c, n) {
+  const [x1, y1] = a, [x2, y2] = b, [x3, y3] = c;
+  const d = 2 * (x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2));
+  if (Math.abs(d) < 1e-12) return [a.slice(), c.slice()];
+  const s1 = x1 * x1 + y1 * y1, s2 = x2 * x2 + y2 * y2, s3 = x3 * x3 + y3 * y3;
+  const ux = (s1 * (y2 - y3) + s2 * (y3 - y1) + s3 * (y1 - y2)) / d;
+  const uy = (s1 * (x3 - x2) + s2 * (x1 - x3) + s3 * (x2 - x1)) / d;
+  const R = Math.hypot(x1 - ux, y1 - uy);
+  const t1 = Math.atan2(y1 - uy, x1 - ux), t2 = Math.atan2(y2 - uy, x2 - ux), t3 = Math.atan2(y3 - uy, x3 - ux);
+  const ccw = (s, e) => ((e - s) % TAU + TAU) % TAU;
+  let sw = ccw(t1, t3);
+  if (ccw(t1, t2) > sw) sw -= TAU;
+  const pts = [];
+  for (let i = 0; i <= n; i++) { const t = t1 + sw * i / n; pts.push([ux + R * Math.cos(t), uy + R * Math.sin(t)]); }
+  pts[0] = a.slice(); pts[n] = c.slice();
+  return pts;
+}
+function validCurve(s) {
+  if (s.type === 'Bead') return s.dx > Math.max(s.d0, s.d1);
+  if (s.type === 'Cove') return s.dx > 0 && s.dx < Math.min(s.d0, s.d1);
+  if (s.type === 'Vase') return s.dx > 0;
+  return false;
+}
+/* Profile points [z, r] of one laid-out segment (z from top, r = radius or half-side). */
+function segPts(s) {
+  const r0 = s.d0 / 2, r1 = s.d1 / 2, rx = (s.dx || 0) / 2, z0 = s.z0, z1 = s.z1, len = z1 - z0;
+  if (!(len > 0)) return [[z0, r0], [z0, r1]];
+  if ((s.type === 'Bead' || s.type === 'Cove') && validCurve(s))
+    return arc3([z0, r0], [(z0 + z1) / 2, rx], [z1, r1], 48).map(([z, r]) => [Math.min(z1, Math.max(z0, z)), Math.max(0, r)]);
+  if (s.type === 'Vase' && validCurve(s)) {
+    const tb = .65, n = 60, base = lerp(r0, r1, tb), out = [];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, u = t < tb ? t / tb * .5 : .5 + (t - tb) / (1 - tb) * .5;
+      out.push([z0 + len * t, Math.max(0, lerp(r0, r1, t) + (rx - base) * Math.sin(Math.PI * u) ** 2)]);
+    }
+    return out;
+  }
+  if (s.type === 'Square' || s.type === 'Cylinder') return [[z0, r0], [z1, r0]];
+  return [[z0, r0], [z1, r1]];
+}
+/* Nothing can be turned larger than the square stock: cap every diameter at D (in place).
+   A cove whose ends were cut down keeps a valid hollow. Returns true if anything changed. */
+function capToStock(segs, D) {
+  let ch = false;
+  segs.forEach(s => {
+    ['d0', 'd1', 'dx'].forEach(f => { if (s[f] > D) { s[f] = D; ch = true; } });
+    if (ch && s.type === 'Cove' && !(s.dx < Math.min(s.d0, s.d1))) s.dx = Math.min(s.d0, s.d1) * .8;
+  });
+  return ch;
+}
+function build(segs) {
+  let z = 0;
+  const L = segs.map((s, i) => {
+    const len = Math.max(0, +s.len || 0);
+    const o = Object.assign({}, s, { i, z0: z, z1: z + len });
+    if (s.type === 'Square' || s.type === 'Cylinder') o.d1 = s.d0;
+    z += len; return o;
+  });
+  const pts = [];
+  const rMax = S && S.D > 0 ? S.D / 2 : Infinity; // curve shapes can overshoot their peak slightly: never past the stock
+  L.forEach(s => { s.pts = segPts(s).map(q => [q[0], Math.min(q[1], rMax)]); s.pts.forEach(q => pts.push([q[0], q[1], s.i])); });
+  return { L, pts, total: z };
+}
+function stations(B) {
+  const st = [];
+  const add = (z, d, what, i, sq) => { if (!st.some(p => Math.abs(p.z - z) < 1e-6 && Math.abs(p.d - d) < 1e-6)) st.push({ z, d, what, i, sq }); };
+  B.L.forEach(s => {
+    const sq = s.type === 'Square';
+    add(s.z0, s.d0, s.name + (sq ? ' (square)' : ' start'), s.i, sq);
+    if (s.type in XL && validCurve(s)) {
+      let best = s.pts[0];
+      s.pts.forEach(p => { if (s.type === 'Cove' ? p[1] < best[1] : p[1] > best[1]) best = p; });
+      add(best[0], best[1] * 2, s.name + (s.type === 'Cove' ? ' bottom' : s.type === 'Vase' ? ' belly' : ' peak'), s.i, false);
+    }
+    add(s.z1, s.type === 'Square' || s.type === 'Cylinder' ? s.d0 : s.d1, s.name + ' end', s.i, sq);
+  });
+  return st.sort((a, b) => a.z - b.z);
+}
+function checks(B) {
+  const w = [], minD = U() === 'in' ? .375 : 10, eps = 1e-6;
+  B.L.forEach((s, k) => {
+    const n = `#${k + 1} ${s.name}`;
+    if (!(s.len > 0)) { w.push(`${n}: length must be greater than 0`); return; }
+    const rs = s.pts.map(p => p[1] * 2), mx = Math.max(...rs), mn = Math.min(...rs);
+    if (mx > S.D + eps) w.push(`${n}: ${s.type === 'Square' ? 'side' : 'Ø'} ${fmt(mx)} exceeds stock ${fmt(S.D)}`);
+    if (mn < minD - eps) w.push(`${n}: Ø ${fmt(mn)} is under ${fmt(minD)} (fragile)`);
+    if (s.type in XL && !validCurve(s)) w.push(`${n}: ${XL[s.type]} ${s.type === 'Cove' ? 'must be smaller than' : 'must exceed'} the end Ø (drawn straight)`);
+    if ((s.type === 'Bead' || s.type === 'Cove') && validCurve(s)) {
+      const depth = s.type === 'Bead' ? (s.dx - Math.max(s.d0, s.d1)) / 2 : (Math.min(s.d0, s.d1) - s.dx) / 2;
+      if (depth > s.len / 2 + eps) w.push(`${n}: curve deeper than half its length (undercut, clipped)`);
+    }
+  });
+  if (B.L.length && Math.abs(B.total - S.H) > (U() === 'in' ? .002 : .05))
+    w.push(`Profile length ${fmt(B.total)} differs from overall ${fmt(S.H)} (Profile tab → Scale lengths)`);
+  // your lathe: blank length between centres, blank corners over the bed
+  const AL = allow(), blen = B.total + AL.len, diag = (S.D + AL.side) * Math.SQRT2;
+  if (S.latheL > 0 && B.L.length && blen > S.latheL + eps) w.push(`Blank ${fmt(blen)} long won't fit your lathe (${fmt(S.latheL)} between centres)`);
+  if (S.latheSwing > 0 && diag > S.latheSwing + eps) w.push(`Blank corners (${fmt(diag)} across) won't clear your lathe's ${fmt(S.latheSwing)} swing`);
+  const M = mortise(B);
+  if (S.apron && !B.L.some(s => s.type === 'Square')) w.push('Aprons need a square section (pommel) at the top: add a Square segment');
+  if (M) {
+    if (M.short > eps) w.push(`Apron runs ${fmt(M.short)} past the square: make the square at least ${fmt(M.needSq)} long (Setup → Fit square to apron)`);
+    if (!(M.len > 0)) w.push('Apron is too narrow for a mortise');
+    if (M.off + M.w > S.D / 2 + eps) w.push('Mortise reaches past the centre of the leg: reduce the apron setback or thickness');
+  }
+  return w;
+}
+const allow = () => U() === 'in' ? { side: .25, len: 1 } : { side: 6, len: 25 }; // extra on the blank for planing and centres
+function apronDims() {
+  const k = U() === 'in' ? 1 : 25.4, d = APRON[S.type] || APRON.Table;
+  const v = (f, i) => S[f] != null && S[f] >= 0 && (f === 'apronSet' || S[f] > 0) ? +S[f] : gr(d[i] * k);
+  return { h: v('apronH', 0), t: v('apronT', 1), set: v('apronSet', 2), top: S.apronTop > 0 ? +S.apronTop : 0 };
+}
+/* Mortise for an apron/rail in the square pommel (rule-of-thumb proportions, centred on the rail thickness):
+   width ~1/3 of the rail thickness, shoulders 1/2 in above and 1/4 in below, depth ~0.6 x stock (max 1-1/4 in). */
+function mortise(B) {
+  if (!S.apron) return null;
+  const sq = B.L.find(s => s.type === 'Square'); if (!sq) return null;
+  const inch = U() === 'in', A = apronDims(), r16 = x => inch ? Math.round(x * 16) / 16 : Math.round(x);
+  const w = Math.max(inch ? .25 : 6, r16(A.t / 3)), topSh = inch ? .5 : 12, botSh = inch ? .25 : 6, rev = inch ? .5 : 12;
+  const z0 = sq.z0 + A.top + topSh, z1 = sq.z0 + A.top + A.h - botSh, apronEnd = sq.z0 + A.top + A.h;
+  return { A, w, z0, z1, len: z1 - z0, off: A.set + (A.t - w) / 2, depth: r16(Math.min(S.D * .6, inch ? 1.25 : 32)),
+    sq, apronEnd, short: apronEnd - sq.z1, needSq: A.top + A.h + rev, reveal: rev, topSh, botSh };
+}
+/* Turn a sampled radius profile into editable segments (cylinders, tapers, beads, coves, vases).
+   r: radii at N+1 evenly spaced points over length Lt. tol: allowed deviation (radius). */
+function fitProfile(r, Lt, tol) {
+  const N = r.length - 1, z = i => Lt * i / N;
+  // corner points: Douglas-Peucker on the sampled outline
+  const V = new Set([0, N]);
+  (function dp(i, j) {
+    let m = 0, k = -1;
+    for (let q = i + 1; q < j; q++) { const e = Math.abs(r[q] - lerp(r[i], r[j], (q - i) / (j - i))); if (e > m) { m = e; k = q; } }
+    if (m > tol && k > 0) { V.add(k); dp(i, k); dp(k, j); }
+  })(0, N);
+  const vs = [...V].sort((a, b) => a - b);
+  const errOf = (s, i, j) => { // max |sample - segment shape| over samples i..j
+    const P = segPts(Object.assign({ z0: z(i), z1: z(j) }, s)); let e = 0, k = 0;
+    for (let q = i; q <= j; q++) {
+      const zz = z(q); while (k < P.length - 2 && P[k + 1][0] < zz) k++;
+      const a = P[k], b = P[Math.min(k + 1, P.length - 1)], t = b[0] > a[0] ? (zz - a[0]) / (b[0] - a[0]) : 0;
+      e = Math.max(e, Math.abs(r[q] - lerp(a[1], b[1], Math.max(0, Math.min(1, t)))));
+    }
+    return e;
+  };
+  const shapes = (i, j) => {
+    const d0 = 2 * r[i], d1 = 2 * r[j], o = [];
+    let mx = i, mn = i; for (let q = i; q <= j; q++) { if (r[q] > r[mx]) mx = q; if (r[q] < r[mn]) mn = q; }
+    if (Math.abs(d0 - d1) < tol) o.push({ type: 'Cylinder', d0: (d0 + d1) / 2, d1: (d0 + d1) / 2, dx: 0 });
+    o.push({ type: 'Taper', d0, d1, dx: 0 });
+    const mid = r[Math.round((i + j) / 2)] * 2;
+    if (mid > Math.max(d0, d1) + tol) o.push({ type: 'Bead', d0, d1, dx: mid });
+    if (mid < Math.min(d0, d1) - tol) o.push({ type: 'Cove', d0, d1, dx: mid });
+    if (2 * r[mx] > Math.max(d0, d1) + tol) o.push({ type: 'Vase', d0, d1, dx: 2 * r[Math.round(i + (j - i) * .65)] });
+    return o;
+  };
+  // greedy: from each corner, the longest run of corners that one shape fits within tol
+  const out = []; let a = 0;
+  while (a < vs.length - 1) {
+    let best = null;
+    for (let b = vs.length - 1; b > a && !best; b--) {
+      const i = vs[a], j = vs[b];
+      for (const s of shapes(i, j)) if (errOf(s, i, j) <= tol * 1.5) { best = { s, b }; break; }
+    }
+    if (!best) best = { s: { type: 'Taper', d0: 2 * r[vs[a]], d1: 2 * r[vs[a + 1]], dx: 0 }, b: a + 1 };
+    out.push(Object.assign({ len: z(vs[best.b]) - z(vs[a]) }, best.s)); a = best.b;
+  }
+  return out;
+}
+/* Shop information: cut list, caliper card, turning steps, notes. Rules of thumb, labelled as such. */
+function shop(B, I) {
+  const u = U(), inch = u === 'in', AL = allow(), n = S.qty, side = I.side, blen = I.blen;
+  const turned = B.L.filter(s => s.type !== 'Square'), sq = B.L.find(s => s.type === 'Square');
+  const ds = turned.flatMap(s => s.pts.map(p => p[1] * 2)), maxT = ds.length ? Math.max(...ds) : 0;
+  // strength / whip: the working length between the pommel and the toe (the toe and a tenon are short and supported)
+  const zA = sq ? sq.z1 : 0, zB = B.total * .92;
+  const bds = turned.filter(s => !/tenon/i.test(s.name)).flatMap(s => s.pts.filter(p => p[0] >= zA - 1e-9 && p[0] <= zB).map(p => p[1] * 2));
+  const minT = bds.length ? Math.min(...bds) : 0, toIn = x => inch ? x : x / 25.4;
+  // ---- cut list ----
+  const kerf = inch ? .125 : 3, run = n * blen + (n - 1) * kerf;
+  const cut = [`Cut ${n} piece${n > 1 ? 's' : ''}, each ${fmt(side)} × ${fmt(side)} × ${fmt(blen)} ${u}`,
+    `Plane each to exactly ${fmt(S.D)} × ${fmt(S.D)} ${u} square (the extra is for planing and the lathe centres).`,
+    `From one long board: ${fmt(run)} ${u} (${inch ? (run / 12).toFixed(1) + ' ft' : (run / 1000).toFixed(2) + ' m'}), counting ${n - 1} saw cut${n === 2 ? '' : 's'}.`];
+  if (inch) {
+    const Q = [4, 5, 6, 8, 10, 12, 16], mill = q => q / 4 - .25, one = Q.find(q => q / 4 >= side);
+    cut.push(one ? `Board to buy: ${one}/4 ("${one} quarter": ${fmt(one / 4)} in rough, about ${fmt(mill(one))} in after planing).` : 'No common board is that thick: glue up (below).');
+    if (!one || one > 8) { const g = [8, 6, 5, 4].map(q => ({ q, k: Math.ceil((S.D + 1 / 16) / mill(q)) })).find(o => o.k <= 4); if (g) cut.push(`${one ? 'Or glue' : 'Glue'} ${g.k} boards of ${g.q}/4 face to face (${g.k} × ${fmt(mill(g.q))} in), then plane square to ${fmt(S.D)} in.`); }
+  } else {
+    const Q = [27, 32, 40, 52, 65, 80, 100], one = Q.find(q => q >= side);
+    cut.push(one ? `Board to buy: ${one} mm sawn (about ${one - 5} mm after planing).` : 'No common board is that thick: glue up (below).');
+    if (!one || one > 52) { const g = [52, 40, 32, 27].map(q => ({ q, k: Math.ceil((S.D + 2) / (q - 5)) })).find(o => o.k <= 4); if (g) cut.push(`${one ? 'Or glue' : 'Glue'} ${g.k} boards of ${g.q} mm face to face, then plane square to ${fmt(S.D)} mm.`); }
+  }
+  // ---- caliper card: each turned diameter once, largest first ----
+  const cm = new Map();
+  I.stations.forEach(p => { if (p.sq) return; const k = fmt(p.d); if (!cm.has(k)) cm.set(k, { d: p.d, zs: [] }); cm.get(k).zs.push(p.z); });
+  const cal = [...cm.values()].sort((a, b) => b.d - a.d);
+  // ---- lathe numbers ----
+  const r100 = x => Math.round(x / 100) * 100, diag = side * Math.SQRT2;
+  const rough = Math.max(500, Math.min(1800, r100(4000 / toIn(diag)))), fin = Math.max(800, Math.min(2500, r100(6000 / toIn(Math.max(maxT, AL.side)))));
+  const ratio = minT > 0 ? blen / minT : 0;
+  const notes = [`Lathe needed: at least ${fmt(blen)} ${u} between centres and ${fmt(diag)} ${u} swing (blank corners).`,
+    `Speed (rule of thumb): about ${rough} rpm to rough the square blank, ${fin} rpm for finishing cuts. Slow down if it vibrates.`];
+  if (ratio > 25) notes.push(`Very slender: length ${fmt(blen)} vs thinnest Ø${fmt(minT)} (${ratio.toFixed(0)}:1). Use a steady rest near the middle and turn the thinnest parts last.`);
+  else if (ratio > 15) notes.push(`Slender (${ratio.toFixed(0)}:1 length to thinnest Ø): expect some chatter. Support the work lightly with your hand behind it, light cuts, thin parts last.`);
+  if ((S.type === 'Chair' || S.type === 'Stool') && minT > 0 && minT < S.D * .4) notes.push(`Thin for a ${S.type.toLowerCase()} leg: Ø${fmt(minT)} is under 40% of the stock. Chair and stool legs take sideways loads; consider a thicker cove or taper.`);
+  // ---- turning steps ----
+  const M = mortise(B), half = AL.len / 2, tl = s => `${fmt(s.z0)}–${fmt(s.z1)}`;
+  const steps = [];
+  steps.push({ h: 'Prepare the blank', tool: 'Saw, jointer/plane, square', t: `Cut the blank ${fmt(side)} × ${fmt(side)} × ${fmt(blen)} ${u} and plane it square to ${fmt(S.D)} ${u}. Mark the top end.` });
+  if (M) steps.push({ h: 'Cut the mortises now, while the blank is square', tool: 'Mortiser, or drill + chisel', t: `${fmt(M.w)} wide × ${fmt(M.len)} long × ${fmt(M.depth)} deep, from ${fmt(M.z0 + half)} to ${fmt(M.z1 + half)} ${u} measured from the blank's top end, ${fmt(M.off)} in from the outside face, on the two inside faces. Miter the tenon ends where the two mortises meet.` });
+  steps.push({ h: 'Find the centres and mount', tool: 'Ruler, awl, drive and live centres', t: `Draw corner-to-corner lines on both ends and punch the centres. Mount the top end at the headstock. The finished top end is ${fmt(half)} ${u} in from the blank's end (the rest is waste).` });
+  if (sq) steps.push({ h: 'Cut the pommel shoulder', tool: 'Skew chisel (point down) or parting tool', t: `Square a pencil line around all four faces at ${fmt(sq.z1 + half)} ${u} from the blank's top end. With the lathe at about ${rough} rpm, nick the corners just on the waste side of the line, then cut the shoulder down. Leave the square above it untouched.` });
+  steps.push({ h: 'Rough to a cylinder', tool: 'Spindle roughing gouge', t: `Rough ${sq ? 'everything below the pommel' : 'the blank'} to a cylinder of about Ø${fmt(maxT)}, cutting from the middle toward each end. Check with calipers.` });
+  steps.push({ h: 'Mark the stations', tool: 'Pencil, printed template or story stick', t: `With the lathe running slowly, hold the template against the cylinder and pencil a line at each of the ${I.stations.length} stations.` });
+  steps.push({ h: 'Sizing cuts', tool: 'Parting tool + calipers', t: `At each station make a parting cut to its Ø (caliper card: ${cal.length} settings). Stop when the calipers just slip over.` });
+  const verb = s => {
+    const name = `${s.name} (${tl(s)})`;
+    // the true extreme of the curve (same number as on the caliper card), not the nominal control value
+    const rs = s.pts.map(p => p[1] * 2), ext = s.type === 'Cove' ? Math.min(...rs) : Math.max(...rs);
+    s = Object.assign({}, s, { dx: ext });
+    if (/tenon/i.test(s.name)) return { h: name, tool: 'Parting tool + open-end wrench or calipers', t: `Size the tenon to exactly Ø${fmt(s.d0)}; test it in a hole drilled with the same bit.` };
+    if (s.type === 'Cylinder') return s.len < (inch ? .25 : 6) || /fillet/i.test(s.name) ? { h: name, tool: 'Parting tool or skew', t: `Cut the fillet square and crisp at Ø${fmt(s.d0)}.` } : { h: name, tool: 'Roughing gouge, then skew', t: `Turn straight at Ø${fmt(s.d0)}; check with a ruler.` };
+    if (s.type === 'Taper') return { h: name, tool: 'Roughing gouge or skew', t: `Taper from Ø${fmt(s.d0)} to Ø${fmt(s.d1)}, cutting downhill (large to small). Check it is straight with a ruler.` };
+    if (s.type === 'Bead') return { h: name, tool: 'Spindle gouge (or skew)', t: `Roll the bead from its peak (Ø${fmt(s.dx)}) down to each side (Ø${fmt(s.d0)} / Ø${fmt(s.d1)}).` };
+    if (s.type === 'Cove') return { h: name, tool: 'Spindle (detail) gouge', t: `Cut from each rim down to the bottom (Ø${fmt(s.dx)}), always downhill, never up the far side.` };
+    if (s.type === 'Vase') return { h: name, tool: 'Spindle gouge', t: `Shape the belly (Ø${fmt(s.dx)}), cutting downhill from the belly toward each end (Ø${fmt(s.d0)} / Ø${fmt(s.d1)}).` };
+    return null;
+  };
+  const shape = turned.slice().sort((a, b) => Math.min(...b.pts.map(p => p[1])) - Math.min(...a.pts.map(p => p[1]))).map(verb).filter(Boolean);
+  steps.push({ h: 'Shape the details, thickest first', tool: 'See each item', t: 'Thin parts weaken the blank and make it vibrate, so they come last.', sub: shape });
+  if (ratio > 15) steps.push({ h: 'Support the thin parts', tool: 'Steady rest or your hand', t: notes.find(s => /lender/.test(s)) });
+  steps.push({ h: 'Sand', tool: 'Abrasive 120 → 180 → 220', t: `Sand with the lathe running at low speed, keeping fillets and bead edges crisp. Stop the lathe and sand along the grain to remove the rings.` });
+  steps.push({ h: 'Finish the ends', tool: 'Parting tool, then saw', t: `Part down to about Ø${fmt(inch ? .375 : 10)} on the waste side of both end lines, take the leg off the lathe, saw the waste off and sand the ends.` });
+  if (n > 1) steps.push({ h: `Repeat for the other ${n - 1} leg${n > 2 ? 's' : ''}`, tool: 'Caliper card', t: 'Work through the caliper card largest to smallest across all legs, so each caliper setting is used on every leg before you change it. Keep the first leg on the bench as the master.' });
+  return { cut, cal, notes, steps, mort: M, rough, fin, ratio, minT, maxT };
+}
+function compute(B) {
+  const u = U(), al = u === 'in' ? .25 : 6, la = u === 'in' ? 1 : 25;
+  let vol = 0;
+  B.L.forEach(s => {
+    if (s.type === 'Square') vol += s.d0 * s.d0 * s.len;
+    else for (let k = 1; k < s.pts.length; k++) { const a = s.pts[k - 1], b = s.pts[k]; vol += Math.PI * (b[0] - a[0]) * (a[1] * a[1] + a[1] * b[1] + b[1] * b[1]) / 3; }
+  });
+  const m3 = vol * (u === 'in' ? 1.6387064e-5 : 1e-9), kg = m3 * WOODS[S.wood].d;
+  const side = S.D + al, blen = B.total + la;
+  const blankIn3 = u === 'in' ? side * side * blen : side * side * blen / 16387.064;
+  const bf = blankIn3 / 144 * S.qty;
+  const cyl = S.D * S.D * B.total;
+  const ds = B.pts.map(p => p[1] * 2);
+  const facts = [
+    ['Blank (each)', `${fmt(side)} × ${fmt(side)} × ${fmt(blen)} ${u}`],
+    ['Allowance', `+${fmt(al)} on square, +${fmt(la)} on length`],
+    ['Quantity', String(S.qty)],
+    ['Lumber, all blanks', `${bf.toFixed(2)} board feet`],
+    ['Finished volume each', u === 'in' ? `${vol.toFixed(1)} in³` : `${(vol / 1000).toFixed(1)} cm³`],
+    ['Weight each (' + S.wood + ')', `${kg.toFixed(2)} kg / ${(kg * 2.20462).toFixed(2)} lb`],
+    ['Wood removed', cyl > 0 ? `${Math.max(0, (1 - vol / cyl) * 100).toFixed(0)}% of finished square` : '-'],
+    ['Max / min Ø', ds.length ? `${fmt(Math.max(...ds))} / ${fmt(Math.min(...ds))} ${u}` : '-']
+  ];
+  const I = { facts, vol, kg, side, blen, bf, stations: stations(B), warn: checks(B) };
+  I.shop = shop(B, I);
+  return I;
+}
+
+/* ---------- drawing model: primitives in design units, y up, x = distance from top end ---------- */
+const textW = s => tw(s);
+function tw(s) { // Helvetica advance widths (em) for text placement
+  let w = 0;
+  for (const ch of s) w += /[0-9]/.test(ch) ? .556 : ' .,:/-\'"|()'.includes(ch) ? .29 : /[A-ZØ□]/.test(ch) ? .69 : /[ijlft]/.test(ch) ? .3 : /[mw]/.test(ch) ? .83 : .53;
+  return w;
+}
+function spread(xs, g) { // keep labels at least g apart, as close as possible to their targets
+  const bl = [];
+  xs.forEach((x, i) => {
+    bl.push({ n: 1, s: x });
+    while (bl.length > 1) {
+      const B = bl[bl.length - 1], A = bl[bl.length - 2];
+      if (A.s / A.n + A.n * g <= B.s / B.n) break;
+      A.s += B.s - B.n * A.n * g; A.n += B.n; bl.pop();
+    }
+  });
+  const o = []; bl.forEach(b => { const p = b.s / b.n; for (let k = 0; k < b.n; k++) o.push(p + k * g); });
+  return o;
+}
+function drawing(B, t, o) {
+  o = o || {};
+  const P = [], R = S.D / 2, Lt = B.total, u = U();
+  const DIA = o.dia || 'Ø', SQ = o.sq || '□';
+  const pl = (pts, L, closed) => P.push({ k: 'pl', pts, L, closed: !!closed });
+  const tx = (x, y, s, h, a, rot, bold) => P.push({ k: 'tx', x, y, s, h, a: a || 'start', rot: rot || 0, bold: !!bold });
+  const tri = pts => P.push({ k: 'fill', pts });
+  if (!B.pts.length) return P;
+  const top = B.pts.map(p => [p[0], p[1]]);
+  pl(top.concat(top.slice().reverse().map(p => [p[0], -p[1]])), 'outline', true);
+  B.L.forEach((s, k) => { if (!k) return; const r = Math.min(B.L[k - 1].d1, s.d0) / 2; if (r > 0) pl([[s.z0, -r], [s.z0, r]], 'edge'); });
+  if (o.ticks) { // station lines across the full stock, for marking a blank or a story stick
+    const zs = [...new Set(B.L.flatMap(s => [s.z0, s.z1]).map(z => +z.toFixed(6)))];
+    zs.forEach(z => pl([[z, -R], [z, R]], 'tick'));
+  }
+  pl([[-1.5 * t, 0], [Lt + 1.5 * t, 0]], 'center');
+  pl([[0, -R], [Lt, -R], [Lt, R], [0, R]], 'stock', true);
+  // apron/rail mortise on the square (hidden-line rectangle on the face toward the viewer)
+  const MT = mortise(B);
+  if (MT && MT.len > 0) {
+    const y1 = R - MT.off, y0 = y1 - MT.w;
+    pl([[MT.z0, y0], [MT.z1, y0], [MT.z1, y1], [MT.z0, y1]], 'mort', true);
+    const zt = MT.sq.z0 + MT.A.top, zb = Math.min(MT.apronEnd, MT.sq.z1);
+    pl([[zt, R], [zt, R - .35 * t]], 'mort'); pl([[zb, R], [zb, R - .35 * t]], 'mort');
+    const mz = (MT.sq.z0 + MT.sq.z1) / 2, my = -R * .45;
+    tx(mz, my, 'MORTISE', .75 * t, 'middle', 0, true);
+    tx(mz, my - .95 * t, `${fmt(MT.w)} × ${fmt(MT.len)}`, .7 * t, 'middle');
+    tx(mz, my - 1.8 * t, `${fmt(MT.depth)} deep`, .7 * t, 'middle');
+  }
+  if (o.active >= 0 && B.L[o.active]) {
+    const s = B.L[o.active];
+    pl(s.pts.map(p => [p[0], p[1]]), 'hl'); pl(s.pts.map(p => [p[0], -p[1]]), 'hl');
+  }
+  const rAt = z => { let m = 0; B.pts.forEach(p => { if (Math.abs(p[0] - z) < 1e-9) m = Math.max(m, p[1]); }); return m; };
+  const g = 1.35 * t;
+  // positions (top side)
+  const bz = [0]; B.L.forEach(s => { if (Math.abs(s.z1 - bz[bz.length - 1]) > 1e-9) bz.push(s.z1); });
+  const xs = spread(bz, g);
+  let maxTop = 0;
+  bz.forEach((z, i) => {
+    const lab = fmt(z);
+    pl([[z, rAt(z) + .25 * t], [z, R + t], [xs[i], R + 2 * t]], 'dim');
+    tx(xs[i] + .35 * t, R + 2.25 * t, lab, t, 'start', 90);
+    maxTop = Math.max(maxTop, tw(lab) * t);
+  });
+  tx(-1.5 * t, R + 2.25 * t, 'FROM TOP', .8 * t, 'end', 0);
+  // diameters (bottom side)
+  const st = o.stations || [];
+  const sx = spread(st.map(p => p.z), g);
+  let maxW = 0;
+  st.forEach((p, i) => {
+    const lab = (p.sq ? SQ : DIA) + fmt(p.d);
+    pl([[p.z, -(p.d / 2 + .25 * t)], [p.z, -(R + t)], [sx[i], -(R + 2 * t)]], 'dim');
+    tx(sx[i] + .35 * t, -(R + 2.25 * t), lab, t, 'end', 90);
+    maxW = Math.max(maxW, tw(lab) * t);
+  });
+  // overall length
+  const yb = -(R + 2.25 * t + maxW + 1.4 * t);
+  pl([[0, yb - .5 * t], [0, yb + .8 * t]], 'dim'); pl([[Lt, yb - .5 * t], [Lt, yb + .8 * t]], 'dim');
+  pl([[0, yb], [Lt, yb]], 'dim');
+  const ah = Math.min(.9 * t, Lt / 6), aw = .22 * t;
+  tri([[0, yb], [ah, yb + aw], [ah, yb - aw]]); tri([[Lt, yb], [Lt - ah, yb + aw], [Lt - ah, yb - aw]]);
+  tx(Lt / 2, yb - 1.3 * t, `OVERALL ${fmt(Lt)} ${u}`, t, 'middle');
+  // 3D render band, same horizontal scale as the drawing (filled in by the PDF writer)
+  let ty = yb - 3.4 * t;
+  if (o.render) {
+    const top = yb - 2.4 * t, hb = 2.1 * S.D, mz = 1.5 * t;
+    P.push({ k: 'img', id: 'render', x0: -mz, x1: Lt + mz, y0: top - hb, y1: top, pts: [[-mz, top - hb], [Lt + mz, top]] });
+    tx(-mz, top + .35 * t, `3D RENDER · same scale · ${S.wood}`, .8 * t, 'start', 0, true);
+    ty = top - hb - 1.8 * t;
+  }
+  // title block
+  tx(0, ty, S.name || 'Untitled leg', 1.4 * t, 'start', 0, true); ty -= 1.6 * t;
+  tx(0, ty, `${S.style} · ${S.type} · ${S.wood} · Qty ${S.qty} · Stock ${fmt(S.D)} ${u} square`, .9 * t); ty -= 1.3 * t;
+  tx(0, ty, `Units: ${u === 'in' ? 'inches' : 'millimetres'} · Positions from top end (left) · ${DIA} = finished diameter, ${SQ} = square side`, .9 * t); ty -= 1.3 * t;
+  if (o.note) { tx(0, ty, o.note, .9 * t, 'start', 0, true); ty -= 1.3 * t; }
+  if (o.calib) {
+    const c = u === 'in' ? 1 : 25;
+    ty -= c;
+    pl([[0, ty], [c, ty], [c, ty + c], [0, ty + c]], 'outline_thin', true);
+    tx(c + .5 * t, ty + c / 2 - .35 * t, `Check: this square must measure ${u === 'in' ? '1 in' : '25 mm'} when printed`, .9 * t);
+  }
+  return P;
+}
+function bounds(P) {
+  let x0 = 1e18, y0 = 1e18, x1 = -1e18, y1 = -1e18;
+  const add = (x, y) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); };
+  P.forEach(p => {
+    if (p.k === 'tx') {
+      const w = tw(p.s) * p.h, off = p.a === 'middle' ? -w / 2 : p.a === 'end' ? -w : 0;
+      if (p.rot) { add(p.x - p.h, p.y + off); add(p.x + .25 * p.h, p.y + off + w); }
+      else { add(p.x + off, p.y - .25 * p.h); add(p.x + off + w, p.y + p.h); }
+    } else p.pts.forEach(q => add(q[0], q[1]));
+  });
+  if (x0 > x1) { x0 = y0 = 0; x1 = y1 = 1; }
+  return { x0, y0, x1, y1, w: x1 - x0, h: y1 - y0 };
+}
+
+/* ---------- SVG writer ---------- */
+const THEMES = {
+  blue: { outline: '#eef7ff', outline_thin: '#eef7ff', edge: '#8fbbe3', center: '#ff9a6b', stock: '#4f7fae', dim: '#7fd0ff', text: '#d6ebff', hl: '#ffb347', fill: 'rgba(120,190,255,.13)', arrow: '#7fd0ff' },
+  paper: { outline: '#111', outline_thin: '#111', edge: '#666', center: '#c0392b', stock: '#9aa6b2', dim: '#1f5fa8', text: '#1d1d1d', hl: '#e67e22', fill: 'rgba(0,0,0,.05)', arrow: '#1f5fa8' }
+};
+THEMES.blue.tick = '#4f7fae'; THEMES.paper.tick = '#aaa'; THEMES.blue.mort = '#c8a2ff'; THEMES.paper.mort = '#7b3fb5';
+const LW = { mort: .9, tick: .5, outline: 2, outline_thin: 1, edge: .8, center: .8, stock: .8, dim: .7, hl: 4 };
+const DASH = { center: [14, 4, 3, 4], stock: [6, 4], mort: [4, 3] };
+const escX = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function svgBody(P, theme, upp) { // upp: design units per "px" of stroke
+  const C = THEMES[theme]; let s = '';
+  const n = v => (+v).toFixed(4);
+  P.forEach(p => {
+    if (p.k === 'img') return;
+    if (p.k === 'pl') {
+      const d = 'M' + p.pts.map(q => n(q[0]) + ' ' + n(-q[1])).join('L') + (p.closed ? 'Z' : '');
+      const da = DASH[p.L] ? ` stroke-dasharray="${DASH[p.L].map(v => n(v * upp)).join(' ')}"` : '';
+      s += `<path d="${d}" fill="${p.L === 'outline' ? C.fill : 'none'}" stroke="${C[p.L]}" stroke-width="${n(LW[p.L] * upp)}"${da} stroke-linejoin="round" stroke-linecap="round"/>`;
+    } else if (p.k === 'fill') {
+      s += `<path d="M${p.pts.map(q => n(q[0]) + ' ' + n(-q[1])).join('L')}Z" fill="${C.arrow}"/>`;
+    } else {
+      const pos = p.rot ? `x="0" y="0" transform="translate(${n(p.x)} ${n(-p.y)}) rotate(-90)"` : `x="${n(p.x)}" y="${n(-p.y)}"`;
+      s += `<text ${pos} font-size="${n(p.h)}" text-anchor="${p.a}" fill="${C.text}"${p.bold ? ' font-weight="700"' : ''}>${escX(p.s)}</text>`;
+    }
+  });
+  return s;
+}
+function makeSVG(B, I) {
+  const u = U(), t = u === 'in' ? .11 : 2.8;
+  const P = drawing(B, t, { stations: I.stations, calib: true, note: 'Scale 1:1 (full size)' });
+  const bb = bounds(P), m = u === 'in' ? .5 : 12;
+  const vb = [bb.x0 - m, -bb.y1 - m, bb.w + 2 * m, bb.h + 2 * m].map(v => +v.toFixed(4));
+  const upp = .25 * (u === 'in' ? 1 / 25.4 : 1); // 1 stroke "px" = 0.25 mm
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${vb[2]}${u}" height="${vb[3]}${u}" viewBox="${vb.join(' ')}" font-family="Helvetica, Arial, sans-serif">\n<title>${escX(S.name || 'Leg')}</title>\n<rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" fill="#fff"/>\n${svgBody(P, 'paper', upp)}\n</svg>\n`;
+}
+
+/* ---------- DXF writer (AutoCAD R12 ASCII) ---------- */
+function makeDXF(B, I) {
+  const u = U(), t = u === 'in' ? .125 : 3;
+  const P = drawing(B, t, { stations: I.stations, dia: '%%c', sq: 'SQ ' });
+  const out = [];
+  const g = (c, v) => { out.push(String(c)); out.push(typeof v === 'number' ? (+v.toFixed(6)).toString() : String(v)); };
+  const LAY = { mort: ['MORTISE', 6, 'HIDDEN'], tick: ['STATIONS', 8, 'HIDDEN'], outline: ['OUTLINE', 7, 'CONTINUOUS'], outline_thin: ['OUTLINE', 7, 'CONTINUOUS'], edge: ['EDGES', 8, 'CONTINUOUS'], center: ['CENTER', 1, 'CENTER'], stock: ['STOCK', 9, 'HIDDEN'], dim: ['DIMS', 5, 'CONTINUOUS'], text: ['TEXT', 7, 'CONTINUOUS'], profile: ['PROFILE_HALF', 3, 'CONTINUOUS'] };
+  const k = u === 'in' ? 1 : 25.4;
+  g(0, 'SECTION'); g(2, 'HEADER'); g(9, '$ACADVER'); g(1, 'AC1009'); g(9, '$INSUNITS'); g(70, u === 'in' ? 1 : 4); g(9, '$MEASUREMENT'); g(70, u === 'in' ? 0 : 1); g(0, 'ENDSEC');
+  g(0, 'SECTION'); g(2, 'TABLES');
+  g(0, 'TABLE'); g(2, 'LTYPE'); g(70, 3);
+  const lt = (name, desc, els) => { g(0, 'LTYPE'); g(2, name); g(70, 0); g(3, desc); g(72, 65); g(73, els.length); g(40, els.reduce((a, b) => a + Math.abs(b), 0) * k); els.forEach(e => g(49, e * k)); };
+  lt('CONTINUOUS', 'Solid line', []); lt('CENTER', 'Center ____ _ ____', [.75, -.125, .25, -.125]); lt('HIDDEN', 'Hidden __ __ __', [.25, -.125]);
+  g(0, 'ENDTAB');
+  const layers = [...new Map(Object.values(LAY).map(l => [l[0], l])).values()];
+  g(0, 'TABLE'); g(2, 'LAYER'); g(70, layers.length);
+  layers.forEach(([n, c, l]) => { g(0, 'LAYER'); g(2, n); g(70, 0); g(62, c); g(6, l); });
+  g(0, 'ENDTAB'); g(0, 'ENDSEC');
+  g(0, 'SECTION'); g(2, 'ENTITIES');
+  const poly = (pts, layer, closed) => {
+    g(0, 'POLYLINE'); g(8, layer); g(66, 1); g(10, 0); g(20, 0); g(30, 0); g(70, closed ? 1 : 0);
+    pts.forEach(q => { g(0, 'VERTEX'); g(8, layer); g(10, q[0]); g(20, q[1]); g(30, 0); });
+    g(0, 'SEQEND'); g(8, layer);
+  };
+  P.forEach(p => {
+    if (p.k === 'img') return;
+    if (p.k === 'pl') { if (p.L !== 'hl') poly(p.pts, LAY[p.L][0], p.closed); }
+    else if (p.k === 'fill') {
+      const [a, b, c] = p.pts; g(0, 'SOLID'); g(8, 'DIMS');
+      g(10, a[0]); g(20, a[1]); g(30, 0); g(11, b[0]); g(21, b[1]); g(31, 0); g(12, c[0]); g(22, c[1]); g(32, 0); g(13, c[0]); g(23, c[1]); g(33, 0);
+    } else {
+      const s = p.s.replace(/Ø/g, '%%c').replace(/□/g, 'SQ ').replace(/[^\x20-\x7e]/g, c => c === '·' ? '-' : c === '×' ? 'x' : c === '³' ? '3' : '?');
+      g(0, 'TEXT'); g(8, 'TEXT'); g(10, p.x); g(20, p.y); g(30, 0); g(40, p.h); g(1, s);
+      if (p.rot) g(50, 90);
+      const al = p.a === 'middle' ? 1 : p.a === 'end' ? 2 : 0;
+      if (al) { g(72, al); g(11, p.x); g(21, p.y); g(31, 0); }
+    }
+  });
+  // closed half-profile for CNC / CAM (axis → profile → axis)
+  if (B.pts.length) poly([[0, 0], ...B.pts.map(p => [p[0], p[1]]), [B.total, 0]], 'PROFILE_HALF', true);
+  g(0, 'ENDSEC'); g(0, 'EOF');
+  return out.join('\r\n') + '\r\n';
+}
+
+/* ---------- PDF writer (PDF 1.4, vector, base-14 Helvetica) ---------- */
+const latin = s => String(s).replace(/[^\x00-\xff]/g, c => ({ '□': 'SQ ', '—': '-', '–': '-', '→': '->', '≠': '<>', '⚠': '!', '⊕': '(+)' }[c] || '?'));
+const pdfEsc = s => s.replace(/[\\()]/g, '\\$&');
+function pdfText(x, y, s, h, a, rot, bold, rgb) {
+  s = latin(s);
+  const w = tw(s) * h, off = a === 'middle' ? -w / 2 : a === 'end' ? -w : 0;
+  const m = rot ? `0 1 -1 0 ${x.toFixed(2)} ${(y + off).toFixed(2)}` : `1 0 0 1 ${(x + off).toFixed(2)} ${y.toFixed(2)}`;
+  return `${rgb || '0 0 0'} rg BT /${bold ? 'F2' : 'F1'} ${h.toFixed(2)} Tf ${m} Tm (${pdfEsc(s)}) Tj ET\n`;
+}
+const PST = { mort: ['.48 .25 .71', .5, '3 2'], tick: ['.6 .6 .6', .3, '2 2'], outline: ['0 0 0', 1.1], outline_thin: ['0 0 0', .5], edge: ['.4 .4 .4', .45], center: ['.75 .15 .1', .45, '10 3 2 3'], stock: ['.55 .6 .65', .45, '4 3'], dim: ['.12 .37 .66', .4] };
+function pdfPrims(P, bb, s, ox, oy) {
+  const X = x => (ox + (x - bb.x0) * s).toFixed(2), Y = y => (oy + (y - bb.y0) * s).toFixed(2);
+  let c = '1 J 1 j\n';
+  P.forEach(p => {
+    if (p.k === 'img') {
+      if (!p.name) return;
+      const x0 = +X(p.x0), y0 = +Y(p.y0), w = (p.x1 - p.x0) * s, h = (p.y1 - p.y0) * s;
+      c += `q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${x0.toFixed(2)} ${y0.toFixed(2)} cm /${p.name} Do Q\n`;
+      c += `.75 .75 .75 RG .4 w [] 0 d ${x0.toFixed(2)} ${y0.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re S\n`;
+      return;
+    }
+    if (p.k === 'pl') {
+      if (p.L === 'hl') return;
+      const st = PST[p.L];
+      c += `${st[0]} RG ${st[1]} w [${st[2] || ''}] 0 d\n` + p.pts.map((q, i) => `${X(q[0])} ${Y(q[1])} ${i ? 'l' : 'm'}`).join('\n');
+      c += p.closed ? (p.L === 'outline' ? '\n.94 .94 .92 rg b\n' : '\nh S\n') : '\nS\n';
+    } else if (p.k === 'fill') {
+      c += '.12 .37 .66 rg\n' + p.pts.map((q, i) => `${X(q[0])} ${Y(q[1])} ${i ? 'l' : 'm'}`).join('\n') + '\nh f\n';
+    } else c += pdfText(+X(p.x), +Y(p.y), p.s, p.h * s, p.a, p.rot, p.bold, p.L === 'dim' ? '.12 .37 .66' : '');
+  });
+  return c;
+}
+function pdfBytes(pages) {
+  const objs = [];
+  objs[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+  objs[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  objs[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  objs[5] = `<< /Title (${pdfEsc(latin(S.name || 'Leg'))}) /Producer (LatheMaster Pro Local) >>`;
+  const kids = []; let n = 6;
+  pages.forEach(p => {
+    // images: { name, w, h, data } where data is a JPEG as a binary (latin-1) string
+    const xo = (p.imgs || []).map(im => {
+      const id = n++;
+      objs[id] = `<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.data.length} >>\nstream\n${im.data}\nendstream`;
+      return `/${im.name} ${id} 0 R`;
+    });
+    const pid = n++, cid = n++;
+    kids.push(pid + ' 0 R');
+    objs[pid] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${p.w.toFixed(2)} ${p.h.toFixed(2)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${xo.length ? ' /XObject << ' + xo.join(' ') + ' >>' : ''} >> /Contents ${cid} 0 R >>`;
+    objs[cid] = `<< /Length ${p.c.length} >>\nstream\n${p.c}\nendstream`;
+  });
+  objs[2] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const off = [];
+  for (let i = 1; i < n; i++) { off[i] = out.length; out += `${i} 0 obj\n${objs[i]}\nendobj\n`; }
+  const xref = out.length;
+  out += `xref\n0 ${n}\n0000000000 65535 f \n`;
+  for (let i = 1; i < n; i++) out += String(off[i]).padStart(10, '0') + ' 00000 n \n';
+  out += `trailer\n<< /Size ${n} /Root 1 0 R /Info 5 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  const b = new Uint8Array(out.length);
+  for (let i = 0; i < out.length; i++) b[i] = out.charCodeAt(i) & 255;
+  return b;
+}
+function specPages(B, I) {
+  const u = U(), pw = u === 'in' ? 612 : 595, ph = u === 'in' ? 792 : 842, m = 42;
+  const pages = []; let c = '', y = ph - m;
+  const flush = () => { pages.push({ w: pw, h: ph, c }); c = ''; y = ph - m; };
+  const line = (cols, bold, size) => {
+    size = size || 9;
+    if (y < m + size) flush();
+    cols.forEach(([x, s]) => { c += pdfText(m + x, y, String(s), size, 'start', 0, bold); });
+    y -= size * 1.5;
+  };
+  const rule = () => { c += `.7 .7 .7 RG .5 w [] 0 d ${m} ${(y + 6).toFixed(2)} m ${pw - m} ${(y + 6).toFixed(2)} l S\n`; y -= 3; };
+  const head = s => { y -= 8; line([[0, s]], true, 11); rule(); };
+  line([[0, S.name || 'Untitled leg']], true, 16);
+  line([[0, `${S.style} · ${S.type} · ${S.wood} · units: ${u} · ${new Date().toISOString().slice(0, 10)}`]], false, 9);
+  if (I.warn.length) { head('WARNINGS'); I.warn.forEach(w => line([[0, '! ' + w]])); }
+  head('STOCK & MATERIAL');
+  I.facts.forEach(([k, v]) => line([[0, k], [170, v]]));
+  head('TURNING STATIONS (measured from top end)');
+  const inch = u === 'in';
+  line([[0, '#'], [24, 'From top'], [inch ? 130 : 100, 'Diameter'], [inch ? 210 : 175, inch ? 'Fraction' : ''], [inch ? 270 : 245, 'Feature']], true);
+  I.stations.forEach((p, i) => line([[0, i + 1], [24, fmt(p.z) + (inch ? '  ' + frac(p.z) : '')], [inch ? 130 : 100, (p.sq ? 'SQ ' : 'Ø') + fmt(p.d)], [inch ? 210 : 175, inch ? frac(p.d) : ''], [inch ? 270 : 245, p.what]]));
+  head('SEGMENTS');
+  line([[0, '#'], [24, 'Type'], [85, 'Name'], [210, 'Start'], [265, 'Length'], [325, 'Start Ø'], [390, 'End Ø'], [450, 'Peak/bottom Ø']], true);
+  B.L.forEach((s, i) => line([[0, i + 1], [24, s.type], [85, s.name.slice(0, 24)], [210, fmt(s.z0)], [265, fmt(s.len)], [325, fmt(s.d0)], [390, fmt(s.d1)], [450, s.type in XL ? fmt(s.dx) : '']]));
+  y -= 8;
+  line([[0, 'Method: set calipers to each diameter and make a parting-tool sizing cut at each station, then shape between the cuts.']], false, 8);
+  // wrapped paragraph starting at x (pt from the margin); first line may carry a prefix such as "3."
+  const para = (txt, x, size, bold, pre) => {
+    size = size || 9; const maxW = pw - 2 * m - x; let cur = '';
+    const out = []; String(latin(txt)).split(' ').forEach(wd => { const t = cur ? cur + ' ' + wd : wd; if (tw(t) * size > maxW && cur) { out.push(cur); cur = wd; } else cur = t; });
+    if (cur) out.push(cur);
+    out.forEach((s, i) => line(i === 0 && pre ? [[x - 16, pre], [x, s]] : [[x, s]], bold, size));
+  };
+  const X = I.shop;
+  head('LATHE & TIPS (rules of thumb)'); X.notes.forEach(s => para(s, 10, 9, false, '-'));
+  head('CUT LIST'); X.cut.forEach(s => para(s, 10, 9, false, '-'));
+  head(`CALIPER CARD (${X.cal.length} settings, largest first: set once, use on every leg)`);
+  line([[0, 'Diameter'], [70, inch ? 'Fraction' : ''], [140, 'At (from top end)']], true);
+  X.cal.forEach(cl => {
+    const at = cl.zs.map(fmt), rows = []; let cur = '';
+    at.forEach(a => { const t = cur ? cur + ', ' + a : a; if (tw(t) * 9 > pw - 2 * m - 140 && cur) { rows.push(cur); cur = a; } else cur = t; }); rows.push(cur);
+    rows.forEach((r, k) => line(k ? [[140, r]] : [[0, 'Ø' + fmt(cl.d)], [70, inch ? frac(cl.d) : ''], [140, r]]));
+  });
+  if (X.mort) {
+    const M = X.mort;
+    head('APRON & MORTISE (rule of thumb)');
+    [['Apron', `${fmt(M.A.h)} high × ${fmt(M.A.t)} thick, set back ${fmt(M.A.set)} ${u} from the leg face`],
+     ['Mortise', `${fmt(M.w)} wide × ${fmt(M.len)} long × ${fmt(M.depth)} deep, on the two inside faces`],
+     ['Position', `${fmt(M.z0)} to ${fmt(M.z1)} ${u} from the top end, ${fmt(M.off)} ${u} in from the outside face`],
+     ['Square needed', `at least ${fmt(M.needSq)} ${u} (apron + ${fmt(M.reveal)} reveal); now ${fmt(M.sq.z1 - M.sq.z0)}`]].forEach(([k, v]) => line([[0, k], [110, v]]));
+  }
+  flush();
+  // shop sheet: turning steps on their own page(s)
+  line([[0, 'TURNING STEPS - ' + (S.name || 'Untitled leg')]], true, 14);
+  line([[0, `${fmt(S.D)} ${u} square stock · ${fmt(B.total)} ${u} long · Qty ${S.qty} · positions from the finished top end`]], false, 9);
+  y -= 4;
+  X.steps.forEach((s, i) => {
+    y -= 4; para(s.h, 18, 10.5, true, (i + 1) + '.');
+    para('Tool: ' + s.tool, 18, 8.5, false);
+    para(s.t, 18, 9);
+    (s.sub || []).forEach(x => { para(`${x.h} - ${x.tool}: ${x.t}`, 34, 8.5, false, '-'); });
+  });
+  flush();
+  return pages;
+}
+/* renderFn(wPx, hPx, img) -> { w, h, data } JPEG, or null. Optional: without it there is no render band. */
+function makePDF(B, I, mode, renderFn) {
+  const u = U(), tru = u === 'in' ? 72 : 72 / 25.4, m = 36, render = !!renderFn && B.pts.length > 0;
+  let pw, ph, s, t, P, bb;
+  if (mode === 'full') {
+    t = 8 / tru;
+    P = drawing(B, t, { stations: I.stations, calib: true, render, note: 'Scale 1:1 (full size): print at 100% / Actual size, or tile with your PDF viewer\'s Poster option' });
+    bb = bounds(P); s = tru; pw = bb.w * s + 2 * m; ph = bb.h * s + 2 * m;
+  } else {
+    pw = u === 'in' ? 792 : 842; ph = u === 'in' ? 612 : 595;
+    t = Math.max(B.total, S.D * 2.5) / 85;
+    for (let k = 0; k < 4; k++) {
+      const note = s ? `Scale 1:${(tru / s).toFixed(2)} (fitted to page, not full size)` : 'Scale';
+      P = drawing(B, t, { stations: I.stations, note, render });
+      bb = bounds(P); s = Math.min((pw - 2 * m) / bb.w, (ph - 2 * m) / bb.h); t = 7 / s;
+    }
+  }
+  const ox = (pw - bb.w * s) / 2, oy = (ph - bb.h * s) / 2;
+  const imgs = [];
+  const band = P.find(p => p.k === 'img');
+  if (band) {
+    const wpt = (band.x1 - band.x0) * s, hpt = (band.y1 - band.y0) * s;
+    const k = Math.min(3, 4000 / wpt); // ~216 dpi, capped for GPU limits
+    const im = renderFn(Math.round(wpt * k), Math.round(hpt * k), band);
+    if (im) { band.name = 'Im1'; imgs.push(Object.assign({ name: 'Im1' }, im)); }
+  }
+  return pdfBytes([{ w: pw, h: ph, c: pdfPrims(P, bb, s, ox, oy), imgs }, ...specPages(B, I)]);
+}
+
+/* ---------- Printable full-size template: 1:1, tiled over Letter/A4 sheets ----------
+   Each sheet overlaps the next by 0.5 in. No cutting: fold the flap under on the dashed
+   line and lay the fold on the neighbour's solid EDGE HERE line, ticks continuing. */
+function templateLayout(B, I, paper) {
+  const u = U(), tru = u === 'in' ? 72 : 72 / 25.4, m = 36, ov = 36;
+  const P = drawing(B, 8 / tru, { stations: I.stations, calib: true, ticks: true, note: 'FULL-SIZE TEMPLATE 1:1 - print at 100% / Actual size, NOT "fit to page"' });
+  const bb = bounds(P), W = bb.w * tru, H = bb.h * tru;
+  const base = paper === 'A4' ? [595, 842] : [612, 792];
+  let L = null;
+  for (const [pw, ph] of [base, [base[1], base[0]]]) {
+    const tw = pw - 2 * m, th = ph - 2 * m, sx = tw - ov, sy = th - ov;
+    const cols = Math.max(1, Math.ceil((W - ov) / sx)), rows = Math.max(1, Math.ceil((H - ov) / sy));
+    if (!L || cols * rows < L.cols * L.rows) L = { pw, ph, tw, th, sx, sy, cols, rows };
+  }
+  return Object.assign(L, { P, bb, W, H, tru, m, ov, oyC: (L.rows - 1) * L.sy + L.th - H });
+}
+/* uprightFn(wPx, hPx) -> { w, h, data } JPEG of the leg standing upright, or null (no render on the cover) */
+function makeTemplate(B, I, paper, uprightFn) {
+  const L = templateLayout(B, I, paper), { P, bb, tru, m, ov, pw, ph, tw, th, sx, sy, cols, rows, oyC } = L, u = U();
+  const rowName = r => String.fromCharCode(65 + r);
+  const pages = [];
+  /* No cutting: a sheet that goes on top has a printed FOLD line ov/2 inside its leading edge.
+     Fold the flap under; the fold is then a clean edge with the drawing running right up to it.
+     The sheet underneath has a solid "edge goes here" line at the same place, and short ticks
+     that continue straight across the joint when the two are lined up. */
+  const fo = ov / 2, TK = 16, FR = [.15, .38, .62, .85];
+  const P2 = (a, b, c2, d) => `${a.toFixed(2)} ${b.toFixed(2)} m ${c2.toFixed(2)} ${d.toFixed(2)} l S\n`;
+  // half-diamond with its flat side on the joint line, pointing (dx,dy); two halves make one ◆ when lined up
+  const HD = 7, half = (x, y, dx, dy) => `${(x - dy * HD).toFixed(2)} ${(y - dx * HD).toFixed(2)} m ${(x + dx * HD).toFixed(2)} ${(y + dy * HD).toFixed(2)} l ${(x + dy * HD).toFixed(2)} ${(y + dx * HD).toFixed(2)} l h f\n`;
+  const tag = (x, y, s, rot) => pdfText(x, y, s, 7, 'middle', rot, true, '.85 .1 .1');
+  /* Where to put the marks along a joint so they never sit on a drawing line or label.
+     vert: joint is the vertical line x = at (sheet coords), else horizontal y = at.
+     Works in content terms, so both sheets of a joint get the same positions. */
+  // full marks (diamond + tick + number) where there is room; else bare diamonds, which need far less
+  const marksAt = (ox, oy, vert, at, lo, hi) => {
+    const full = markPos(ox, oy, vert, at, lo, hi, 34);
+    return full.length ? { pos: full, bare: false } : { pos: markPos(ox, oy, vert, at, lo, hi, 10), bare: true };
+  };
+  const markPos = (ox, oy, vert, at, lo, hi, oband) => {
+    // lines: only those reaching the joint itself (where the diamond sits); labels: anything near the ticks
+    // The leg outline is a hard rule: kept clear of the whole mark (diamond, tick and number, both sheets).
+    const X = x => ox + (x - bb.x0) * tru, Y = y => oy + (y - bb.y0) * tru, tband = 30, pad = 11, hard = [], soft = [];
+    let bl;
+    const block = (a, b) => bl.push([Math.min(a, b) - pad, Math.max(a, b) + pad]);
+    P.forEach(p => {
+      const isOut = p.L === 'outline' || p.L === 'outline_thin', band = isOut ? oband : 10;
+      bl = p.k === 'tx' || isOut ? hard : soft;
+      if (p.k === 'pl') for (let i = 1; i < p.pts.length; i++) {
+        let a = [X(p.pts[i - 1][0]), Y(p.pts[i - 1][1])], b = [X(p.pts[i][0]), Y(p.pts[i][1])];
+        if (!vert) { a = [a[1], a[0]]; b = [b[1], b[0]]; } // swap so "across" is always [0]
+        const t0 = Math.min(a[0], b[0]), t1 = Math.max(a[0], b[0]);
+        if (t1 < at - band || t0 > at + band) continue;
+        const d = b[0] - a[0], ta = d ? Math.max(0, Math.min(1, (at - band - a[0]) / d)) : 0, tb = d ? Math.max(0, Math.min(1, (at + band - a[0]) / d)) : 1;
+        block(a[1] + (b[1] - a[1]) * ta, a[1] + (b[1] - a[1]) * tb);
+      } else if (p.k === 'tx') {
+        const w = textW(p.s) * p.h * tru, h = p.h * tru, off = p.a === 'middle' ? -w / 2 : p.a === 'end' ? -w : 0;
+        const bx = p.rot ? [X(p.x) - h, X(p.x) + .25 * h] : [X(p.x) + off, X(p.x) + off + w];
+        const by = p.rot ? [Y(p.y) + off, Y(p.y) + off + w] : [Y(p.y) - .25 * h, Y(p.y) + h];
+        const [ac, al] = vert ? [bx, by] : [by, bx];
+        if (ac[1] >= at - tband && ac[0] <= at + tband) block(al[0], al[1]);
+      }
+    });
+    const hit = (L, v) => L.some(([a, b]) => v > a && v < b);
+    const ok = v => v > lo + 10 && v < hi - 10 && !hit(hard, v);
+    let free = v => ok(v) && !hit(soft, v);
+    const out = [];
+    // other lines running along the joint may block everything: then give them up, never the outline
+    if ([...Array(Math.ceil((hi - lo) / 2))].filter((_, k) => free(lo + 2 * k)).length < 12) free = ok;
+    FR.forEach(f => { // nearest free spot to each preferred position, kept apart from the others
+      const want = lo + (hi - lo) * f;
+      for (let s = 0; s < (hi - lo); s += 2) for (const v of [want - s, want + s])
+        if (free(v) && out.every(o => Math.abs(o - v) > 30)) { out.push(v); return; }
+    });
+    return out.sort((a, b) => a - b);
+  };
+  const barLen = u === 'in' ? 2 : 50, barPt = barLen * tru;
+  // cover sheet: instructions + page map
+  {
+    let c = '', y = ph - m;
+    const line = (s, size, bold) => { c += pdfText(m, y, s, size || 10, 'start', 0, bold); y -= (size || 10) * 1.5; };
+    line(S.name || 'Untitled leg', 18, true);
+    line(`Full-size turning template · ${S.style} · ${S.type} · overall ${fmt(B.total)} ${u} · stock ${fmt(S.D)} ${u} square`, 10);
+    y -= 6;
+    line(`${cols * rows} sheet(s): ${rows} row(s) × ${cols} column(s) on ${paper === 'A4' ? 'A4' : 'US Letter'} ${pw > ph ? 'landscape' : 'portrait'}`, 11, true);
+    ['1. Print the template pages at 100% / "Actual size". Turn OFF "Fit to page" and any scaling.',
+     `2. Check the scale bar at the bottom of each sheet: it must measure exactly ${barLen} ${u}.`,
+     '3. No cutting. Fold each sheet under along its dashed FOLD line (left edge, and top edge on lower rows).',
+     '   Crease it sharp against a ruler. The fold is now the sheet edge, with the drawing running right up to it.',
+     '4. Lay the folded edge on the solid red "EDGE HERE" line of the neighbouring sheet. Slide it until each',
+     '   pair of red half-diamonds (same number or letter) closes into one solid diamond and the outline runs',
+     '   straight across the joint. Tape.',
+     '5. Glue to hardboard or card and cut along the outline for a profile gauge, or',
+     '   lay it on the blank and transfer the station lines (grey dashed) as your story stick.',
+     '6. Ø labels under the outline are caliper settings for sizing cuts at each station.'].forEach(s => line(s, 10));
+    // page map
+    const mapTop = y - 10, mapH = mapTop - m - 20, imgs = [];
+    let mapW = pw - 2 * m;
+    // upright 3D render in a column on the right, as tall as the page map area
+    if (uprightFn && B.pts.length) {
+      const rh = mapH - 14, rw = Math.min(mapW * .3, Math.max(70, rh * (S.D * 1.45 / B.total + .06)));
+      const k = Math.min(3, 3000 / rh), im = uprightFn(Math.round(rw * k), Math.round(rh * k));
+      if (im) {
+        const rx = pw - m - rw, ry = m + 20;
+        imgs.push(Object.assign({ name: 'Im1' }, im));
+        c += `q ${rw.toFixed(2)} 0 0 ${rh.toFixed(2)} ${rx.toFixed(2)} ${ry.toFixed(2)} cm /Im1 Do Q\n`;
+        c += `.75 .75 .75 RG .4 w [] 0 d ${rx.toFixed(2)} ${ry.toFixed(2)} ${rw.toFixed(2)} ${rh.toFixed(2)} re S\n`;
+        c += pdfText(rx + rw / 2, ry + rh + 4, '3D view - top end up', 8, 'middle', 0, true, '.35 .35 .35');
+        mapW -= rw + 14;
+      }
+    }
+    const tot = { w: (cols - 1) * sx + tw, h: (rows - 1) * sy + th };
+    const k = Math.min(mapW / tot.w, mapH / tot.h), mx = m, my = mapTop - tot.h * k;
+    c += pdfPrims(P.filter(p => p.L === 'outline' || p.L === 'center'), bb, tru * k, mx, my + oyC * k).replace(/^1 J 1 j\n/, '');
+    for (let r = 0; r < rows; r++) for (let cc = 0; cc < cols; cc++) {
+      const x = mx + cc * sx * k, yy = my + (rows - 1 - r) * sy * k;
+      c += `.2 .45 .8 RG .6 w [3 2] 0 d ${x.toFixed(2)} ${yy.toFixed(2)} ${(tw * k).toFixed(2)} ${(th * k).toFixed(2)} re S\n`;
+      c += pdfText(x + 4, yy + th * k - 12, rowName(r) + (cc + 1), 9, 'start', 0, true, '.2 .45 .8');
+    }
+    pages.push({ w: pw, h: ph, c, imgs });
+  }
+  for (let r = 0; r < rows; r++) for (let cc = 0; cc < cols; cc++) {
+    const ox = m - cc * sx, oy = m + oyC - (rows - 1 - r) * sy;
+    const fx0 = m, fy0 = m, fx1 = m + tw, fy1 = m + th;
+    const foldL = cc > 0, foldT = r > 0, edgeR = cc < cols - 1, edgeB = r < rows - 1;
+    const vx0 = foldL ? fx0 + fo : fx0, vy1 = foldT ? fy1 - fo : fy1; // visible part once flaps are folded
+    // drawing: clipped at the fold lines so the flaps stay blank
+    let c = `q ${vx0} ${fy0} ${fx1 - vx0} ${vy1 - fy0} re W n\n` + pdfPrims(P, bb, tru, ox, oy) + 'Q\n';
+    c += '.85 .1 .1 RG .7 w [] 0 d\n';
+    if (foldL) { // fold line + ticks starting at the fold, pointing into the sheet
+      c += '0 0 0 RG .6 w [5 3] 0 d\n' + P2(vx0, fy0, vx0, vy1) + '.85 .1 .1 RG .7 w [] 0 d\n';
+      { const M = marksAt(ox, oy, true, vx0, fy0, vy1); M.pos.forEach((y, i) => { c += '.85 .1 .1 rg ' + half(vx0, y, 1, 0) + (M.bare ? '' : P2(vx0, y, vx0 + TK, y) + tag(vx0 + TK + 8, y - 2.5, String(i + 1), 0)); }); }
+      c += pdfText(fx0 + fo / 2 + 3, fy0 + th / 2, 'FOLD UNDER - no cutting', 6.5, 'middle', 1, false, '.35 .35 .35');
+      c += pdfText(vx0 + 4, fy0 + 6, 'joins sheet ' + rowName(r) + cc, 7, 'start', 0, true, '.85 .1 .1');
+    }
+    if (foldT) {
+      c += '0 0 0 RG .6 w [5 3] 0 d\n' + P2(vx0, vy1, fx1, vy1) + '.85 .1 .1 RG .7 w [] 0 d\n';
+      { const M = marksAt(ox, oy, false, vy1, vx0, fx1); M.pos.forEach((x, i) => { c += '.85 .1 .1 rg ' + half(x, vy1, 0, -1) + (M.bare ? '' : P2(x, vy1, x, vy1 - TK) + tag(x, vy1 - TK - 9, String.fromCharCode(97 + i), 0)); }); }
+      c += pdfText(fx0 + tw / 2, vy1 + fo / 2 - 2, 'FOLD UNDER - no cutting', 6.5, 'middle', 0, false, '.35 .35 .35');
+    }
+    if (edgeR) { // where the next sheet's folded edge goes; ticks end on that line
+      const sxp = fx1 - (ov - fo);
+      c += '.85 .1 .1 RG 1 w [] 0 d\n' + P2(sxp, fy0, sxp, vy1);
+      { const M = marksAt(ox, oy, true, sxp, fy0, vy1); M.pos.forEach((y, i) => { c += '.85 .1 .1 rg ' + half(sxp, y, -1, 0) + (M.bare ? '' : P2(sxp - TK, y, sxp, y) + tag(sxp - TK - 8, y - 2.5, String(i + 1), 0)); }); }
+      c += pdfText(sxp + (ov - fo) / 2 + 3, fy0 + th / 2, 'EDGE HERE: sheet ' + rowName(r) + (cc + 2), 6.5, 'middle', 1, false, '.6 .1 .1');
+    }
+    if (edgeB) {
+      const syp = fy0 + (ov - fo);
+      c += '.85 .1 .1 RG 1 w [] 0 d\n' + P2(vx0, syp, fx1, syp);
+      { const M = marksAt(ox, oy, false, syp, vx0, fx1); M.pos.forEach((x, i) => { c += '.85 .1 .1 rg ' + half(x, syp, 0, 1) + (M.bare ? '' : P2(x, syp, x, syp + TK) + tag(x, syp + TK + 3, String.fromCharCode(97 + i), 0)); }); }
+      c += pdfText(fx0 + tw / 2, fy0 + 3, 'EDGE HERE: sheet ' + rowName(r + 1) + (cc + 1), 6.5, 'middle', 0, false, '.6 .1 .1');
+    }
+    // label + scale bar in the bottom margin
+    c += pdfText(m, 14, `Sheet ${rowName(r)}${cc + 1} (row ${r + 1}/${rows}, column ${cc + 1}/${cols}) · ${S.name || 'Leg'} · 1:1`, 8, 'start', 0, true);
+    const bx = pw - m - barPt, by = 16;
+    c += `0 0 0 RG .8 w [] 0 d ${bx.toFixed(2)} ${by} m ${(bx + barPt).toFixed(2)} ${by} l S ${bx.toFixed(2)} ${by - 4} m ${bx.toFixed(2)} ${by + 4} l S ${(bx + barPt).toFixed(2)} ${by - 4} m ${(bx + barPt).toFixed(2)} ${by + 4} l S\n`;
+    c += pdfText(bx + barPt / 2, by - 11, `must measure ${barLen} ${u}`, 7, 'middle');
+    pages.push({ w: pw, h: ph, c });
+  }
+  return pdfBytes(pages);
+}
+
+/* ---------- Plotter: one 1:1 sheet on roll paper, leg running along the roll (top end first) ----------
+   rollIn = roll width in inches. Returns PDF bytes, or { need } (inches) when the roll is too narrow. */
+function makePlotter(B, I, rollIn) {
+  const u = U(), tru = u === 'in' ? 72 : 72 / 25.4, m = 36, hd = 70;
+  const P = drawing(B, 8 / tru, { stations: I.stations, calib: true, ticks: true, note: 'FULL-SIZE 1:1 - plot at 100% / Actual size, no scaling' });
+  const bb = bounds(P), W = bb.w * tru, H = bb.h * tru, pw = rollIn * 72;
+  if (H + 2 * m > pw) return { need: (H + 2 * m) / 72 };
+  const ph = W + 2 * m + hd, e = (pw - H) / 2, f = ph - m - hd;
+  // rotate 90° clockwise: drawing x (along the leg) runs down the roll, drawing y runs across it
+  let c = `q 0 -1 1 0 ${e.toFixed(2)} ${f.toFixed(2)} cm\n` + pdfPrims(P, bb, tru, 0, 0) + 'Q\n';
+  let y = ph - m - 4;
+  c += pdfText(m, y - 14, S.name || 'Untitled leg', 16, 'start', 0, true);
+  c += pdfText(m, y - 30, `Plotter sheet 1:1 · roll ${rollIn} in (${Math.round(rollIn * 25.4)} mm) · sheet length ${fmt(ph / tru)} ${u} · ${S.style} · stock ${fmt(S.D)} ${u} square`, 9);
+  c += pdfText(m, y - 43, 'Plot at 100% / Actual size. Turn off "fit to roll" and any scaling. Top end of the leg is at the top of the sheet.', 9);
+  // long check bar: plotter feed errors show up over distance, so check 10 in / 250 mm
+  const bl = u === 'in' ? 10 : 250, bp = bl * tru, bx = pw - m - bp, by = y - 20;
+  if (bx > m + 330) {
+    c += `0 0 0 RG .8 w [] 0 d ${bx.toFixed(2)} ${by} m ${(bx + bp).toFixed(2)} ${by} l S\n`;
+    for (let i = 0; i <= bl; i += u === 'in' ? 1 : 10) { const x = bx + i * tru, h = i % (u === 'in' ? 5 : 50) ? 3 : 6; c += `${x.toFixed(2)} ${by - h} m ${x.toFixed(2)} ${by + h} l S\n`; }
+    c += pdfText(bx + bp / 2, by - 16, `must measure exactly ${bl} ${u}`, 8, 'middle');
+  }
+  return pdfBytes([{ w: pw, h: ph, c }]);
+}
+
+/* ---------- HPGL (.plt) for pen plotters and cutters: 40 plotter units per mm ----------
+   Pen 1 outline, pen 2 centre/station/stock lines, pen 3 dimensions and text. */
+function makeHPGL(B, I) {
+  const u = U(), P = drawing(B, u === 'in' ? .125 : 3, { stations: I.stations, dia: 'DIA ', sq: 'SQ ' });
+  const bb = bounds(P), k = u === 'in' ? 1016 : 40;
+  const X = x => Math.round((x - bb.x0) * k), Y = y => Math.round((y - bb.y0) * k);
+  const PEN = { mort: 2, outline: 1, outline_thin: 1, center: 2, tick: 2, stock: 2, edge: 2, dim: 3, profile: 1 };
+  const LT = { mort: 'LT2,3,1;', center: 'LT4,8,1;', tick: 'LT2,4,1;', stock: 'LT2,6,1;' };
+  const out = ['IN;', 'IP;', 'SC;', 'PA;'];
+  let pen = 0, lt = '';
+  const sel = (n, t) => { if (n !== pen) { out.push('SP' + n + ';'); pen = n; } if (t !== lt) { out.push(t || 'LT;'); lt = t; } };
+  const path = (pts, closed) => {
+    const q = closed ? [...pts, pts[0]] : pts;
+    out.push(`PU${X(q[0][0])},${Y(q[0][1])};PD${q.slice(1).map(p => X(p[0]) + ',' + Y(p[1])).join(',')};`);
+  };
+  P.forEach(p => {
+    if (p.k === 'pl' && p.L !== 'hl' && p.pts.length > 1) { sel(PEN[p.L] || 2, LT[p.L] || ''); path(p.pts, p.closed); }
+    else if (p.k === 'fill') { sel(3, ''); path(p.pts, true); }
+  });
+  sel(3, '');
+  P.forEach(p => {
+    if (p.k !== 'tx') return;
+    const s = String(p.s).replace(/Ø/g, 'DIA ').replace(/□/g, 'SQ ').replace(/[^\x20-\x7e]/g, c => c === '·' ? '-' : c === '×' ? 'x' : '?');
+    const hc = p.h * (u === 'in' ? 2.54 : .1) * .72; // cap height in cm
+    out.push(`DI${p.rot ? '0,1' : '1,0'};SI${(hc * .62).toFixed(3)},${hc.toFixed(3)};LO${p.a === 'middle' ? 4 : p.a === 'end' ? 7 : 1};PU${X(p.x)},${Y(p.y)};LB${s}\x03`);
+  });
+  out.push('PU;SP0;');
+  return out.join('\n') + '\n';
+}
+
+/* ---------- 3D mesh (solid of revolution; square sections keep a square cross-section) ---------- */
+function meshArray(B, N) {
+  N = N || 64;
+  if (!B.pts.length || !(B.total > 0)) return new Float32Array(0);
+  const Lt = B.total, sc = 1 / Lt;
+  const prof = [[0, 0, -1], ...B.pts, [Lt, 0, -1]];
+  const isSq = i => i >= 0 && B.L[i] && B.L[i].type === 'Square';
+  const E = [];
+  for (let k = 0; k < prof.length - 1; k++) {
+    const a = prof[k], b = prof[k + 1], dz = b[0] - a[0], dr = b[1] - a[1], l = Math.hypot(dz, dr);
+    if (l < 1e-9) continue;
+    E.push({ a, b, n: [-dr / l, dz / l], sq: isSq(a[2]) && isSq(b[2]) });
+  }
+  const cs = [], sn = [];
+  for (let j = 0; j <= N; j++) { cs.push(Math.cos(j / N * TAU)); sn.push(Math.sin(j / N * TAU)); }
+  const out = new Float32Array(E.length * N * 36); let o = 0;
+  const sm = (e, f) => {
+    if (!f) return e.n;
+    if (e.n[0] * f.n[0] + e.n[1] * f.n[1] < .8) return e.n;
+    const x = e.n[0] + f.n[0], y = e.n[1] + f.n[1], l = Math.hypot(x, y); return [x / l, y / l];
+  };
+  E.forEach((e, k) => {
+    const na = sm(e, E[k - 1]), nb = sm(e, E[k + 1]);
+    for (let j = 0; j < N; j++) {
+      const tm = (j + .5) / N * TAU, ct = Math.cos(tm), st = Math.sin(tm);
+      const fx = Math.abs(ct) > Math.abs(st) ? [Math.sign(ct), 0] : [0, Math.sign(st)];
+      const V = (p, n, jj) => {
+        const c = cs[jj], s = sn[jj];
+        const rr = isSq(p[2]) ? p[1] / Math.max(Math.abs(c), Math.abs(s)) : p[1];
+        out[o++] = rr * c * sc; out[o++] = (Lt / 2 - p[0]) * sc; out[o++] = rr * s * sc;
+        const nx = e.sq ? fx[0] : c, nz = e.sq ? fx[1] : s;
+        out[o++] = n[1] * nx; out[o++] = -n[0]; out[o++] = n[1] * nz;
+      };
+      V(e.a, na, j); V(e.b, nb, j); V(e.b, nb, j + 1);
+      V(e.a, na, j); V(e.b, nb, j + 1); V(e.a, na, j + 1);
+    }
+  });
+  return out;
+}
+
+/* ============================ UI ============================ */
+if (typeof document !== 'undefined') (function () {
+  const $ = id => document.getElementById(id);
+  const CUR_KEY = 'lmp_current_v1', LIB_KEY = 'lmp_library_v1';
+  const HIST = []; let lastJSON = '';
+  let active = -1, view = 'draw', theme = 'blue', VB = null, CUR = null;
+
+  function commit() {
+    const j = JSON.stringify(S);
+    if (j === lastJSON) return;
+    if (lastJSON) { HIST.push(lastJSON); if (HIST.length > 150) HIST.shift(); }
+    lastJSON = j;
+    try { localStorage.setItem(CUR_KEY, j); } catch (e) { /* storage full or blocked */ }
+  }
+  function undo() {
+    if (!HIST.length) return;
+    S = JSON.parse(HIST.pop()); lastJSON = JSON.stringify(S);
+    try { localStorage.setItem(CUR_KEY, lastJSON); } catch (e) { }
+    syncSetup(); update({ editor: true, fit: true });
+  }
+  const escH = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const slug = () => (S.name || 'leg').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'leg';
+  function download(name, data, type) {
+    const b = data instanceof Blob ? data : new Blob([data], { type });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  /* ---- main refresh ---- */
+  function update(o) {
+    o = o || {};
+    const capped = capToStock(S.segs, S.D); // diameters never exceed the stock
+    const B = build(S.segs), I = compute(B);
+    CUR = { B, I };
+    renderDraw(o.fit);
+    renderSpecs();
+    renderStatus();
+    if (o.editor) renderEditor(); else { refreshPos(); if (capped) S.segs.forEach((_, j) => syncRow(j)); }
+    G.dirty = true; if (view === '3d') draw3D(true);
+    $('dname').value = S.name;
+  }
+  function renderStatus() {
+    const { B, I } = CUR, ds = B.pts.map(p => p[1] * 2);
+    $('status').textContent = `${S.segs.length} segments · length ${fmt(B.total)} ${U()} · max Ø ${ds.length ? fmt(Math.max(...ds)) : '-'} · ${I.stations.length} stations · ` + (I.warn.length ? `${I.warn.length} warning(s)` : 'no warnings');
+    $('status').style.color = I.warn.length ? '#9a5a00' : '';
+  }
+
+  /* ---- drawing view ---- */
+  const svg = $('svg');
+  function renderDraw(fit) {
+    const { B, I } = CUR;
+    const W = svg.clientWidth || 800, H = svg.clientHeight || 500;
+    if (!B.pts.length) { svg.innerHTML = ''; return; }
+    const t = Math.max(B.total, S.D * 2.5) / 85;
+    const P = drawing(B, t, { stations: I.stations, active });
+    if (fit || !VB) {
+      const bb = bounds(P), pad = Math.max(bb.w, bb.h) * .03;
+      let w = bb.w + 2 * pad, h = bb.h + 2 * pad; const ar = W / H;
+      if (w / h < ar) w = h * ar; else h = w / ar;
+      VB = { x: bb.x0 + bb.w / 2 - w / 2, y: -bb.y1 + bb.h / 2 - h / 2, w, h };
+    }
+    svg.setAttribute('viewBox', `${VB.x} ${VB.y} ${VB.w} ${VB.h}`);
+    svg.innerHTML = photoSVG(B) + svgBody(P, theme, VB.w / W) + handlesSVG(VB.w / W);
+  }
+  function svgPoint(e) {
+    const r = svg.getBoundingClientRect();
+    // preserveAspectRatio meet: compute the real mapping
+    const s = Math.min(r.width / VB.w, r.height / VB.h);
+    const ox = (r.width - VB.w * s) / 2, oy = (r.height - VB.h * s) / 2;
+    return { x: VB.x + (e.clientX - r.left - ox) / s, y: VB.y + (e.clientY - r.top - oy) / s, s };
+  }
+  let drag = null;
+  svg.addEventListener('wheel', e => {
+    if (!VB) return; e.preventDefault();
+    const p = svgPoint(e), k = Math.exp(e.deltaY * .0015);
+    VB = { x: p.x - (p.x - VB.x) * k, y: p.y - (p.y - VB.y) * k, w: VB.w * k, h: VB.h * k };
+    renderDraw();
+  }, { passive: false });
+  /* ---- direct editing on the drawing ----
+     ● on the outline: drag up/down to change that diameter (shared corners move together)
+     ● orange: bead peak / cove bottom / vase belly
+     ◆ on the centerline (or the shoulder line itself): drag left/right to move a shoulder;
+       the neighbour absorbs the change so the total stays fixed (Shift: change the total)
+     Alt while dragging: no snapping. Esc while dragging: cancel. Right-click: more actions. */
+  const flatT = s => s.type === 'Square' || s.type === 'Cylinder';
+  const step = alt => alt ? (U() === 'in' ? .001 : .1) : (U() === 'in' ? 1 / 32 : .5);
+  const snap = (v, alt) => { const s = step(alt); return r4(Math.round(v / s) * s); };
+  function buildHandles(B) {
+    const H = [], L = B.L, n = L.length; if (!n) return H;
+    const endD = s => flatT(s) ? s.d0 : s.d1;
+    const linked = (a, b) => a && b && a.type !== 'Square' && b.type !== 'Square' && Math.abs(endD(a) - b.d0) < 1e-9;
+    L.forEach((s, k) => {
+      if (flatT(s)) {
+        const refs = [{ i: s.i, f: 'flat' }];
+        if (linked(L[k - 1], s)) refs.push({ i: k - 1, f: flatT(L[k - 1]) ? 'flat' : 'd1' });
+        if (linked(s, L[k + 1])) refs.push({ i: k + 1, f: flatT(L[k + 1]) ? 'flat' : 'd0' });
+        H.push({ kind: 'dia', z: (s.z0 + s.z1) / 2, r: s.d0 / 2, refs, sq: s.type === 'Square' });
+      }
+      if (s.type in XL && validCurve(s)) {
+        let best = s.pts[0]; s.pts.forEach(p => { if (s.type === 'Cove' ? p[1] < best[1] : p[1] > best[1]) best = p; });
+        H.push({ kind: 'dx', z: best[0], r: best[1], i: s.i });
+      }
+    });
+    for (let k = 0; k <= n; k++) {
+      const a = L[k - 1], b = L[k], z = b ? b.z0 : a.z1;
+      if (linked(a, b)) { if (!(flatT(a) && flatT(b))) H.push({ kind: 'dia', z, r: b.d0 / 2, refs: [{ i: a.i, f: flatT(a) ? 'flat' : 'd1' }, { i: b.i, f: flatT(b) ? 'flat' : 'd0' }] }); }
+      else {
+        if (a && !flatT(a)) H.push({ kind: 'dia', z, r: a.d1 / 2, refs: [{ i: a.i, f: 'd1' }] });
+        if (b && !flatT(b)) H.push({ kind: 'dia', z, r: b.d0 / 2, refs: [{ i: b.i, f: 'd0' }] });
+      }
+      if (k > 0) H.push({ kind: 'len', z, r: 0, k, rEdge: Math.max(a ? endD(a) : 0, b ? b.d0 : 0) / 2 });
+    }
+    return H;
+  }
+  let HANDLES = [], hot = -1;
+  const coarseMQ = window.matchMedia ? matchMedia('(pointer: coarse)') : { matches: false };
+  let COARSE = coarseMQ.matches; // touch screen: bigger handles, touch wording
+  if (coarseMQ.addEventListener) coarseMQ.addEventListener('change', e => { COARSE = e.matches; setEdit(editOn); });
+  let editOn = false, snapN = true;
+  try { editOn = localStorage.getItem('lmp_edit_on') === '1'; snapN = localStorage.getItem('lmp_snapn') !== '0'; } catch (e) { }
+  const setSnap = on => {
+    snapN = on; try { localStorage.setItem('lmp_snapn', on ? '1' : '0'); } catch (e) { }
+    $('snapN').classList.toggle('on', on); $('snapN').textContent = on ? '⇔ Snap Ø on' : '⇔ Snap Ø off';
+  };
+  $('snapN').onclick = () => setSnap(!snapN); setSnap(snapN);
+  const HINT_MOUSE = $('hintDraw').innerHTML;
+  const hintOn = () => COARSE
+    ? 'Drag <b>●</b> to change a diameter · drag <b>◆</b> to move a shoulder · long-press for split / insert / type · pinch: zoom · drag empty space: pan'
+    : HINT_MOUSE;
+  function setEdit(on) {
+    editOn = on; hot = -1; hideMenu(); tip.classList.add('hidden');
+    try { localStorage.setItem('lmp_edit_on', on ? '1' : '0'); } catch (e) { }
+    $('lock').textContent = on ? '🔓 Editing on' : '🔒 Locked';
+    $('lock').classList.toggle('on', on);
+    $('hintDraw').innerHTML = on ? hintOn() : COARSE
+      ? 'Locked · tap <b>🔒 Locked</b> to edit the shape here · pinch: zoom · drag: pan'
+      : 'Drawing is locked · press <b>🔒 Locked</b> to edit the shape directly on the drawing · scroll: zoom · drag: pan · click a segment to highlight it';
+    renderDraw();
+  }
+  $('lock').onclick = () => setEdit(!editOn);
+  function handlesSVG(upp) {
+    if (!editOn) { HANDLES = []; return ''; }
+    HANDLES = buildHandles(CUR.B);
+    const C = theme === 'blue' ? { f: '#0d2b4a', s: '#ffd54a', l: '#7fd0ff' } : { f: '#ffffff', s: '#e67e22', l: '#1f5fa8' };
+    // touch: hit area stays large (hitHandle); drawn size grows with zoom so handles don't pile up at fit zoom
+    const rPx = COARSE ? Math.max(5, Math.min(9, (S.unit === 'mm' ? 7.6 : .3) / upp)) : 5;
+    const rr = rPx * upp, n = v => (+v).toFixed(4);
+    return '<g class="handles">' + HANDLES.map((h, j) => {
+      const on = j === hot;
+      if (h.kind === 'len') { const d = rr * (on ? 1.8 : 1.3); return `<path d="M${n(h.z)} ${n(-d)}L${n(h.z + d)} 0L${n(h.z)} ${n(d)}L${n(h.z - d)} 0Z" fill="${on ? C.s : C.f}" stroke="${C.l}" stroke-width="${n(1.5 * upp)}"/>`; }
+      if (h.sq) { const d = rr * (on ? 1.4 : 1); return `<rect x="${n(h.z - d)}" y="${n(-h.r - d)}" width="${n(2 * d)}" height="${n(2 * d)}" fill="${on ? C.s : C.f}" stroke="${C.s}" stroke-width="${n(1.5 * upp)}"/>`; }
+      return `<circle cx="${n(h.z)}" cy="${n(-h.r)}" r="${n(on ? rr * 1.4 : rr)}" fill="${h.kind === 'dx' || on ? C.s : C.f}" stroke="${C.s}" stroke-width="${n(1.5 * upp)}"/>`;
+    }).join('') + '</g>';
+  }
+  function hitHandle(p) {
+    const tol = (COARSE ? 24 : 10) / p.s, y = Math.abs(p.y); let best = -1, bd = tol;
+    HANDLES.forEach((h, j) => { const d = Math.hypot(p.x - h.z, h.kind === 'len' ? p.y : y - h.r); if (d < bd) { bd = d; best = j; } });
+    if (best >= 0) return best;
+    HANDLES.forEach((h, j) => { if (h.kind === 'len' && Math.abs(p.x - h.z) < tol * .6 && y <= h.rEdge + tol * .3) best = j; });
+    return best;
+  }
+  const segAt = p => CUR.B.L.find(s => p.x >= s.z0 && p.x < s.z1 && Math.abs(p.y) <= Math.max(s.d0, s.d1, s.dx || 0) / 2 + .03 * S.D);
+  function applyHandle(d, p, e) {
+    const h = d.h, alt = e.altKey, u = U(), mn = step(false);
+    S.segs = JSON.parse(JSON.stringify(d.orig));
+    if (h.kind === 'dia') {
+      let v = Math.max(mn, snap(2 * Math.abs(p.y), alt)), hit = '';
+      // snap to the diameter on the other side of the joint, so the transition has no step
+      if (snapN && !alt) {
+        const O = d.orig, mine = new Set(h.refs.map(r => r.i)), cand = [];
+        const endOf = s => flatT(s) ? s.d0 : s.d1;
+        h.refs.forEach(({ i, f }) => {
+          if ((f === 'd0' || f === 'flat') && O[i - 1] && !mine.has(i - 1)) cand.push([endOf(O[i - 1]), O[i - 1].name]);
+          if ((f === 'd1' || f === 'flat') && O[i + 1] && !mine.has(i + 1)) cand.push([O[i + 1].d0, O[i + 1].name]);
+        });
+        const tol = (COARSE ? 16 : 10) / (p.s || 1); // screen px -> drawing units (a radius on screen)
+        let best = null; cand.forEach(c => { const dd = Math.abs(c[0] / 2 - Math.abs(p.y)); if (dd < tol && (!best || dd < best[2])) best = [c[0], c[1], dd]; });
+        if (best) { v = best[0]; hit = `  ⇔ matches ${best[1]}`; }
+      }
+      const atStock = v >= S.D - 1e-9; v = Math.min(v, S.D); // never past the stock
+      h.refs.forEach(({ i, f }) => { const s = S.segs[i]; if (f === 'flat') s.d0 = s.d1 = v; else s[f] = v; });
+      return `${h.sq ? 'Square side' : 'Ø'} ${fmt(v)} ${u}${frac(v) ? '  (' + frac(v) + ')' : ''}${hit}${atStock ? '  = stock size (max)' : ''}`;
+    }
+    if (h.kind === 'dx') {
+      const s = S.segs[h.i]; let v = snap(2 * Math.abs(p.y), alt);
+      if (s.type === 'Bead') v = Math.max(v, Math.max(s.d0, s.d1) + mn);
+      if (s.type === 'Cove') v = Math.min(Math.max(v, mn), Math.min(s.d0, s.d1) - mn);
+      if (s.type === 'Vase') v = Math.max(v, mn);
+      // keep a clean arc: depth at most half the segment length (no undercut)
+      if (s.type === 'Bead') v = Math.min(v, Math.max(s.d0, s.d1) + s.len);
+      if (s.type === 'Cove') v = Math.max(v, Math.min(s.d0, s.d1) - s.len, mn);
+      const atStock = v >= S.D - 1e-9; v = Math.min(v, S.D);
+      s.dx = r4(v);
+      return `${s.name}: ${XL[s.type]} ${fmt(v)} ${u}${frac(v) ? '  (' + frac(v) + ')' : ''}${atStock ? '  = stock size (max)' : ''}`;
+    }
+    const k = h.k, a = S.segs[k - 1], b = S.segs[k], z0 = d.L[k - 1].z0, z = snap(p.x, alt);
+    if (b && !e.shiftKey) {
+      const sum = a.len + b.len;
+      a.len = Math.min(sum - mn, Math.max(mn, z - z0)); b.len = sum - a.len; // exact: total unchanged
+      return `Shoulder at ${fmt(z0 + a.len)} ${u}  ·  ${a.name} ${fmt(a.len)}  ·  ${b.name} ${fmt(b.len)}`;
+    }
+    a.len = r4(Math.max(mn, z - z0));
+    const tot = S.segs.reduce((t, s) => t + s.len, 0);
+    return `${a.name} ${fmt(a.len)} ${u}  ·  total ${fmt(tot)} ${u}${Math.abs(tot - S.H) > 1e-6 ? ' (overall is ' + fmt(S.H) + ')' : ''}`;
+  }
+  const tip = $('tip');
+  function showTip(e, text) {
+    if (!text) { tip.classList.add('hidden'); return; }
+    const r = $('views').getBoundingClientRect();
+    tip.textContent = text; tip.classList.remove('hidden');
+    tip.style.left = Math.min(e.clientX - r.left + 14, r.width - tip.offsetWidth - 6) + 'px';
+    tip.style.top = Math.max(4, e.clientY - r.top - (COARSE ? 70 : 30)) + 'px'; // above the finger on touch
+  }
+  const HOVER_TXT = { dia: 'Drag up/down: diameter', dx: 'Drag up/down: peak / bottom', len: 'Drag left/right: move shoulder (Shift: change total)' };
+  const PTRS = new Map(); let pinch = null, lpTimer = 0;
+  svg.addEventListener('pointerdown', e => {
+    if (!VB || e.button !== 0) return;
+    hideMenu();
+    PTRS.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { svg.setPointerCapture(e.pointerId); } catch (_) { /* pointer already gone */ }
+    if (PTRS.size === 2) { // second finger: pinch zoom, cancel whatever the first finger started
+      clearTimeout(lpTimer);
+      if (drag && drag.mode === 'handle') { S.segs = drag.orig; update({ editor: true }); }
+      drag = null; tip.classList.add('hidden');
+      const [a, b] = [...PTRS.values()];
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, vb: Object.assign({}, VB), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 };
+      return;
+    }
+    if (PTRS.size > 2) return;
+    const p = svgPoint(e), j = hitHandle(p);
+    if (j >= 0) { drag = { mode: 'handle', h: HANDLES[j], j, orig: JSON.parse(JSON.stringify(S.segs)), L: CUR.B.L.map(s => ({ z0: s.z0, z1: s.z1 })) }; hot = j; if (e.pointerType !== 'mouse') renderDraw(); return; }
+    drag = { mode: 'pan', x: e.clientX, y: e.clientY, vb: Object.assign({}, VB), moved: false };
+    if (e.pointerType !== 'mouse') { // long-press = right-click
+      const cx = e.clientX, cy = e.clientY;
+      lpTimer = setTimeout(() => { if (drag && drag.mode === 'pan' && !drag.moved && PTRS.size === 1) { drag = null; openMenu({ clientX: cx, clientY: cy }); } }, 550);
+    }
+  });
+  svg.addEventListener('pointercancel', e => { PTRS.delete(e.pointerId); clearTimeout(lpTimer); pinch = null; if (drag && drag.mode === 'handle') { S.segs = drag.orig; update({ editor: true }); } drag = null; });
+  svg.addEventListener('pointermove', e => {
+    if (!VB) return;
+    if (PTRS.has(e.pointerId)) PTRS.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch) {
+      if (PTRS.size < 2) return;
+      const [a, b] = [...PTRS.values()], d = Math.hypot(a.x - b.x, a.y - b.y) || 1, k = pinch.d / d;
+      VB = Object.assign({}, pinch.vb);
+      const p0 = svgPoint({ clientX: pinch.cx, clientY: pinch.cy }), s0 = p0.s;
+      const mx = ((a.x + b.x) / 2 - pinch.cx) / s0, my = ((a.y + b.y) / 2 - pinch.cy) / s0; // two-finger pan
+      VB = { x: p0.x - (p0.x - VB.x) * k - mx * k, y: p0.y - (p0.y - VB.y) * k - my * k, w: VB.w * k, h: VB.h * k };
+      renderDraw();
+      return;
+    }
+    const p = svgPoint(e);
+    if (drag && drag.mode === 'handle') {
+      const txt = applyHandle(drag, p, e); S.edited = true; drag.changed = true;
+      update(); showTip(e, txt);
+      return;
+    }
+    if (drag) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > (e.pointerType === 'mouse' ? 3 : 8)) { drag.moved = true; clearTimeout(lpTimer); }
+      if (drag.moved) { svg.style.cursor = 'grabbing'; VB.x = drag.vb.x - dx / p.s; VB.y = drag.vb.y - dy / p.s; renderDraw(); }
+      return;
+    }
+    const j = hitHandle(p), seg = segAt(p);
+    if (j !== hot) { hot = j; renderDraw(); }
+    svg.style.cursor = j >= 0 ? (HANDLES[j].kind === 'len' ? 'ew-resize' : 'ns-resize') : seg ? 'pointer' : 'grab';
+    showTip(e, j >= 0 ? HOVER_TXT[HANDLES[j].kind] : '');
+    setActive(j >= 0 && HANDLES[j].refs ? HANDLES[j].refs[0].i : j >= 0 && HANDLES[j].kind === 'dx' ? HANDLES[j].i : j >= 0 ? HANDLES[j].k - 1 : seg ? seg.i : -1);
+  });
+  svg.addEventListener('pointerup', e => {
+    PTRS.delete(e.pointerId); clearTimeout(lpTimer);
+    if (pinch) { if (PTRS.size < 2) pinch = null; drag = null; return; }
+    if (drag && drag.mode === 'handle') {
+      if (drag.changed) { renderEditor(); commit(); }
+      if (e.pointerType !== 'mouse') { hot = -1; renderDraw(); }
+      showTip(e, '');
+    } else if (drag && !drag.moved) {
+      const seg = segAt(svgPoint(e));
+      if (seg) { setActive(seg.i); const el = document.querySelector(`.sg[data-i="${seg.i}"]`); if (el && !$('t-profile').classList.contains('hidden')) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    }
+    drag = null; svg.style.cursor = '';
+  });
+  svg.addEventListener('pointerleave', () => { if (!drag) { setActive(-1); if (hot >= 0) { hot = -1; renderDraw(); } tip.classList.add('hidden'); } });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      hideMenu();
+      if (drag && drag.mode === 'handle') { S.segs = drag.orig; drag = null; tip.classList.add('hidden'); update({ editor: true }); }
+      return;
+    }
+    if (editOn && (e.key === 'Delete' || e.key === 'Backspace') && active >= 0 && view === 'draw' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
+      e.preventDefault(); segAction('del', active);
+    }
+  });
+
+  /* ---- right-click menu ---- */
+  const menu = $('ctx');
+  function hideMenu() { menu.classList.add('hidden'); }
+  function radiusAt(l, z) {
+    const p = l.pts;
+    for (let k = 1; k < p.length; k++) if (z <= p[k][0] && p[k][0] > p[k - 1][0]) return lerp(p[k - 1][1], p[k][1], (z - p[k - 1][0]) / (p[k][0] - p[k - 1][0]));
+    return p[p.length - 1][1];
+  }
+  function splitAt(i, z) { // returns index of the second half, or -1
+    const l = CUR.B.L[i], s = S.segs[i], mn = step(false);
+    const a = r4(z - l.z0), b = r4(l.len - a);
+    if (a < mn || b < mn) return -1;
+    const d = gr(2 * radiusAt(l, z));
+    const A = Object.assign({}, s, { id: uid(), len: a }), Bn = Object.assign({}, s, { id: uid(), len: b, name: s.name + ' b' });
+    if (s.type in XL) { A.type = Bn.type = 'Taper'; A.dx = Bn.dx = 0; A.name = s.name + ' a'; }
+    if (!flatT(s)) { A.d1 = d; Bn.d0 = d; }
+    S.segs.splice(i, 1, A, Bn);
+    return i + 1;
+  }
+  function insertAt(i, z, type) {
+    const l = CUR.B.L[i], mn = step(false);
+    let w = Math.min(l.len * .5, S.D * .6);
+    const zc = Math.min(l.z1 - w / 2 - mn, Math.max(l.z0 + w / 2 + mn, z));
+    if (w < 3 * mn || l.len < w + 2 * mn) return false;
+    const right = splitAt(i, zc + w / 2); if (right < 0) return false;
+    CUR.B = build(S.segs);
+    const mid = splitAt(i, zc - w / 2); if (mid < 0) return false;
+    const s = S.segs[mid];
+    s.type = type; s.name = type; s.id = uid();
+    if (type === 'Bead') s.dx = gr(Math.min(S.D, Math.max(s.d0, s.d1) + Math.min(w * .8, S.D * .2)));
+    if (type === 'Cove') s.dx = gr(Math.max(step(false), Math.min(s.d0, s.d1) - Math.min(w * .8, Math.min(s.d0, s.d1) * .3)));
+    if (type === 'Vase') s.dx = gr(Math.min(S.D, Math.max(s.d0, s.d1) * 1.25));
+    if (flatT(s)) s.d1 = s.d0;
+    active = mid;
+    return true;
+  }
+  function segAction(act, i, z, arg) {
+    const sg = S.segs, s = sg[i]; if (!s) return;
+    if (act === 'del') { sg.splice(i, 1); active = -1; }
+    else if (act === 'dup') sg.splice(i + 1, 0, Object.assign({}, s, { id: uid() }));
+    else if (act === 'split') { if (splitAt(i, z) < 0) return; }
+    else if (act === 'insert') { if (!insertAt(i, z, arg)) { alert('Not enough room here: make this segment longer first.'); return; } }
+    else if (act === 'type') {
+      s.type = arg;
+      if (flatT(s)) s.d1 = s.d0;
+      if (arg in XL && !validCurve(s)) s.dx = gr(arg === 'Cove' ? Math.min(s.d0, s.d1) * .8 : arg === 'Bead' ? Math.min(S.D, Math.max(s.d0, s.d1) * 1.15) : Math.max(s.d0, s.d1) * 1.25);
+    } else if (act === 'fitstock') { ['d0', 'd1', 'dx'].forEach(f => { if (s[f] > S.D) s[f] = S.D; }); }
+    S.edited = true; update({ editor: true }); commit();
+  }
+  svg.addEventListener('contextmenu', e => { e.preventDefault(); if (e.pointerType !== 'touch' || !menu.classList.contains('hidden')) openMenu(e); });
+  function openMenu(e) {
+    if (!editOn) { showTip(e, 'Locked: press 🔒 Locked in the toolbar to edit'); setTimeout(() => tip.classList.add('hidden'), 1500); return; }
+    const p = svgPoint(e), seg = segAt(p); if (!seg) { hideMenu(); return; }
+    setActive(seg.i);
+    const z = p.x, typeBtns = SEG_TYPES.filter(t => t !== seg.type).map(t => `<button data-act="type" data-arg="${t}">${t}</button>`).join('');
+    menu.innerHTML = `<div class="mh">#${seg.i + 1} ${escH(seg.name)} · ${seg.type} · at ${fmt(z)} ${U()}</div>
+      <button data-act="split">✂ Split here</button>
+      <button data-act="insert" data-arg="Bead">＋ Insert bead here</button>
+      <button data-act="insert" data-arg="Cove">＋ Insert cove here</button>
+      <button data-act="insert" data-arg="Cylinder">＋ Insert fillet here</button>
+      <div class="mh">Change type to</div><div class="mt">${typeBtns}</div>
+      <button data-act="dup">⧉ Duplicate</button>
+      <button data-act="del" class="danger">✕ Delete segment</button>`;
+    menu.dataset.i = seg.i; menu.dataset.z = z;
+    const r = $('views').getBoundingClientRect();
+    menu.classList.remove('hidden');
+    menu.style.left = Math.min(e.clientX - r.left, r.width - menu.offsetWidth - 6) + 'px';
+    menu.style.top = Math.min(e.clientY - r.top, r.height - menu.offsetHeight - 6) + 'px';
+  }
+  menu.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    hideMenu(); segAction(b.dataset.act, +menu.dataset.i, +menu.dataset.z, b.dataset.arg);
+  });
+  document.addEventListener('pointerdown', e => { if (!menu.contains(e.target) && e.target !== svg && !svg.contains(e.target)) hideMenu(); });
+  function setActive(i) {
+    if (i === active) return;
+    active = i; renderDraw();
+    document.querySelectorAll('.sg').forEach(el => el.classList.toggle('on', +el.dataset.i === i));
+    document.querySelectorAll('.st tbody tr').forEach(el => el.classList.toggle('on', +el.dataset.i === i));
+  }
+
+  /* ---- specs ---- */
+  function renderSpecs() {
+    const { I } = CUR, inch = U() === 'in';
+    let h = `<h2>${escH(S.name || 'Untitled leg')}</h2><div class="sub">${S.style} · ${S.type} · ${S.wood}</div>`;
+    if (I.warn.length) h += `<div class="warn">${I.warn.map(w => `<div>⚠ ${escH(w)}</div>`).join('')}</div>`;
+    h += `<h3>Stock &amp; material</h3><table class="kv">${I.facts.map(([k, v]) => `<tr><td>${escH(k)}</td><td>${escH(v)}</td></tr>`).join('')}</table>`;
+    h += `<h3>Turning stations <small>· from top end, ${U()}</small></h3><table class="st"><thead><tr><th>#</th><th>Pos</th><th>Ø</th>${inch ? '<th>Frac</th>' : ''}<th>Feature</th></tr></thead><tbody>`;
+    h += I.stations.map((p, k) => `<tr data-i="${p.i}"${p.i === active ? ' class="on"' : ''}><td>${k + 1}</td><td>${fmt(p.z)}</td><td>${p.sq ? '□' : 'Ø'}${fmt(p.d)}</td>${inch ? `<td>${frac(p.d)}</td>` : ''}<td>${escH(p.what)}</td></tr>`).join('');
+    h += `</tbody></table><p class="hint">Set calipers to each Ø and make a parting-tool sizing cut at each position, then shape between the cuts.</p>`;
+    const X = I.shop, u = U();
+    h += `<h3>Lathe &amp; tips</h3><ul class="plain">${X.notes.map(s => `<li>${escH(s)}</li>`).join('')}</ul>`;
+    h += `<h3>Cut list</h3><ul class="plain">${X.cut.map(s => `<li>${escH(s)}</li>`).join('')}</ul>`;
+    h += `<h3>Caliper card <small>· ${X.cal.length} settings, largest first</small></h3><table class="st"><thead><tr><th>Ø</th>${inch ? '<th>Frac</th>' : ''}<th>At (from top)</th></tr></thead><tbody>`;
+    h += X.cal.map(c => `<tr><td>${fmt(c.d)}</td>${inch ? `<td>${frac(c.d)}</td>` : ''}<td>${c.zs.map(fmt).join(', ')}</td></tr>`).join('') + '</tbody></table>';
+    if (X.mort) {
+      const M = X.mort;
+      h += `<h3>Apron &amp; mortise <small>· rule of thumb</small></h3><table class="kv">` + [
+        ['Apron', `${fmt(M.A.h)} high × ${fmt(M.A.t)} thick, set back ${fmt(M.A.set)}`],
+        ['Mortise', `${fmt(M.w)} wide × ${fmt(M.len)} long × ${fmt(M.depth)} deep`],
+        ['Position', `${fmt(M.z0)} to ${fmt(M.z1)} ${u} from the top, ${fmt(M.off)} in from the outside face`],
+        ['Square needed', `at least ${fmt(M.needSq)} ${u} (apron + ${fmt(M.reveal)} reveal) · now ${fmt(M.sq.z1 - M.sq.z0)}`]
+      ].map(([k, v]) => `<tr><td>${k}</td><td>${escH(v)}</td></tr>`).join('') + '</table><p class="hint">Mortises go on the two inside faces. Cut them before turning, while the blank is still square.</p>';
+    }
+    h += `<h3>Turning steps</h3><ol class="steps">${X.steps.map(s => `<li><b>${escH(s.h)}</b><span class="tool">${escH(s.tool)}</span>${escH(s.t)}${s.sub ? `<ul class="sub">${s.sub.map(x => `<li><b>${escH(x.h)}</b> · <i>${escH(x.tool)}</i>: ${escH(x.t)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ol>`;
+    $('specs').innerHTML = h;
+  }
+  $('specs').addEventListener('mouseover', e => { const tr = e.target.closest('tbody tr[data-i]'); if (tr) setActive(+tr.dataset.i); });
+  $('specs').addEventListener('mouseleave', () => setActive(-1));
+
+  /* ---- profile editor ---- */
+  function rowHTML(s, i) {
+    const l = CUR.B.L[i], sq = s.type === 'Square', cy = s.type === 'Cylinder', hx = s.type in XL;
+    const num = (f, v) => `<input type="number" step="any" min="0" data-f="${f}" value="${r4(v)}">`;
+    return `<div class="sg${i === active ? ' on' : ''}" data-i="${i}">
+      <div class="sgh"><span class="num">${i + 1}</span><select data-f="type">${SEG_TYPES.map(t => `<option${t === s.type ? ' selected' : ''}>${t}</option>`).join('')}</select><input data-f="name" value="${escH(s.name)}"><button data-a="up" title="Move up">↑</button><button data-a="dn" title="Move down">↓</button><button data-a="dup" title="Duplicate">⧉</button><button data-a="del" title="Delete">✕</button></div>
+      <div class="sgb"><label>Length${num('len', s.len)}</label><label>${sq ? 'Side' : cy ? 'Ø' : 'Start Ø'}${num('d0', s.d0)}</label>${sq || cy ? '' : `<label>End Ø${num('d1', s.d1)}</label>`}${hx ? `<label>${XL[s.type]}${num('dx', s.dx)}</label>` : ''}</div>
+      <div class="pos">${fmt(l.z0)} → ${fmt(l.z1)} ${U()}</div></div>`;
+  }
+  function renderEditor() { $('segs').innerHTML = S.segs.map(rowHTML).join(''); }
+  function refreshPos() {
+    document.querySelectorAll('.sg').forEach(el => { const l = CUR.B.L[+el.dataset.i]; if (l) el.querySelector('.pos').textContent = `${fmt(l.z0)} → ${fmt(l.z1)} ${U()}`; });
+  }
+  function syncRow(j) {
+    const s = S.segs[j], el = document.querySelector(`.sg[data-i="${j}"]`);
+    if (!s || !el) return;
+    el.querySelectorAll('input[type=number]').forEach(inp => { if (inp !== document.activeElement) inp.value = r4(s[inp.dataset.f]); });
+  }
+  const flat = s => s.type === 'Square' || s.type === 'Cylinder';
+  function setField(i, f, v) {
+    const s = S.segs[i];
+    if (f === 'name') { s.name = v; return; }
+    if (f === 'type') {
+      s.type = v;
+      if (flat(s)) s.d1 = s.d0;
+      if (v in XL && !validCurve(s)) s.dx = gr(v === 'Cove' ? Math.min(s.d0, s.d1) * .8 : v === 'Bead' ? Math.min(S.D, Math.max(s.d0, s.d1) * 1.15) : Math.max(s.d0, s.d1) * 1.25);
+      return;
+    }
+    const x = parseFloat(v);
+    if (!isFinite(x) || x < 0) return;
+    const near = (a, b) => Math.abs(a - b) < 1e-9;
+    if (f === 'len' || f === 'dx') { s[f] = x; return; }
+    if (f === 'd0') {
+      const p = S.segs[i - 1];
+      if (p && p.type !== 'Square' && near(flat(p) ? p.d0 : p.d1, s.d0)) { p.d1 = x; if (flat(p)) p.d0 = x; }
+      if (flat(s)) {
+        const n = S.segs[i + 1];
+        if (n && n.type !== 'Square' && near(n.d0, s.d0)) { n.d0 = x; if (flat(n)) n.d1 = x; }
+        s.d1 = x;
+      }
+      s.d0 = x; return;
+    }
+    if (f === 'd1') {
+      const n = S.segs[i + 1];
+      if (n && n.type !== 'Square' && near(n.d0, s.d1)) { n.d0 = x; if (flat(n)) n.d1 = x; }
+      s.d1 = x;
+    }
+  }
+  const segBox = $('segs');
+  segBox.addEventListener('input', e => {
+    const f = e.target.dataset.f, row = e.target.closest('.sg'); if (!f || !row || f === 'type') return;
+    const i = +row.dataset.i;
+    setField(i, f, e.target.value); S.edited = true;
+    update(); syncRow(i - 1); syncRow(i); syncRow(i + 1);
+  });
+  segBox.addEventListener('change', e => {
+    const f = e.target.dataset.f, row = e.target.closest('.sg'); if (!f || !row) return;
+    if (f === 'type') { setField(+row.dataset.i, 'type', e.target.value); S.edited = true; update({ editor: true }); }
+    else syncRow(+row.dataset.i); // show a capped value once the field is left
+    commit();
+  });
+  segBox.addEventListener('click', e => {
+    const a = e.target.dataset.a, row = e.target.closest('.sg'); if (!a || !row) return;
+    const i = +row.dataset.i, sg = S.segs;
+    if (a === 'up' && i > 0) [sg[i - 1], sg[i]] = [sg[i], sg[i - 1]];
+    else if (a === 'dn' && i < sg.length - 1) [sg[i + 1], sg[i]] = [sg[i], sg[i + 1]];
+    else if (a === 'dup') sg.splice(i + 1, 0, Object.assign({}, sg[i], { id: uid() }));
+    else if (a === 'del') { sg.splice(i, 1); active = -1; }
+    else return;
+    S.edited = true; update({ editor: true }); commit();
+  });
+  segBox.addEventListener('mouseover', e => { const row = e.target.closest('.sg'); if (row) setActive(+row.dataset.i); });
+  $('addbar').innerHTML = SEG_TYPES.map(t => `<button data-add="${t}">+ ${t}</button>`).join('');
+  $('addbar').addEventListener('click', e => {
+    const t = e.target.dataset.add; if (!t) return;
+    const at = active >= 0 ? active + 1 : S.segs.length, prev = S.segs[at - 1];
+    const d = prev ? (flat(prev) ? prev.d0 : prev.d1) : gr(S.D * .8);
+    const s = mkSeg(t, U() === 'in' ? 1 : 25, t === 'Square' ? S.D : d, t === 'Taper' ? gr(d * .8) : d, 0, t);
+    S.segs.splice(at, 0, s); setFieldType(s);
+    active = at; S.edited = true; update({ editor: true }); commit();
+  });
+  function setFieldType(s) { if (s.type in XL) s.dx = gr(s.type === 'Cove' ? Math.min(s.d0, s.d1) * .8 : s.type === 'Bead' ? Math.min(S.D, Math.max(s.d0, s.d1) * 1.15) : Math.max(s.d0, s.d1) * 1.25); }
+  $('scaleH').onclick = () => {
+    const tot = S.segs.reduce((a, s) => a + (+s.len || 0), 0); if (!(tot > 0)) return;
+    const f = S.H / tot; S.segs.forEach(s => s.len = r4(s.len * f));
+    const tot2 = S.segs.reduce((a, s) => a + s.len, 0); const last = S.segs[S.segs.length - 1]; last.len = r4(last.len + S.H - tot2);
+    S.edited = true; update({ editor: true, fit: true }); commit();
+  };
+  $('undo').onclick = undo;
+  $('dname').addEventListener('input', e => { S.name = e.target.value; renderSpecs(); renderDraw(); });
+  $('dname').addEventListener('change', commit);
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && !e.shiftKey && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); undo(); }
+  });
+
+  /* ---- setup ---- */
+  $('ftype').innerHTML = Object.keys(FURN).map(t => `<button data-t="${t}">${t}</button>`).join('');
+  $('style').innerHTML = Object.keys(STYLES).map(s => `<option>${s}</option>`).join('');
+  $('wood').innerHTML = Object.keys(WOODS).map(s => `<option>${s}</option>`).join('');
+  function syncSetup() {
+    document.querySelectorAll('#ftype button').forEach(b => b.classList.toggle('on', b.dataset.t === S.type));
+    document.querySelectorAll('#units button').forEach(b => b.classList.toggle('on', b.dataset.u === S.unit));
+    $('style').value = S.style; $('wood').value = S.wood;
+    ['H', 'D', 'tenonLen', 'tenonDia', 'qty', 'seed'].forEach(k => { if ($(k) !== document.activeElement) $(k).value = r4(S[k]); });
+    $('tenon').checked = S.tenon; $('tenonRow').classList.toggle('hidden', !S.tenon);
+    ['latheL', 'latheSwing'].forEach(k => { if ($(k) !== document.activeElement) $(k).value = S[k] > 0 ? r4(S[k]) : ''; });
+    const A = apronDims(), AV = { apronH: A.h, apronT: A.t, apronSet: A.set, apronTop: A.top };
+    Object.keys(AV).forEach(k => { if ($(k) !== document.activeElement) $(k).value = r4(AV[k]); });
+    $('apron').checked = !!S.apron; $('apronRow').classList.toggle('hidden', !S.apron);
+    $('apron').closest('label').classList.toggle('hidden', !(FURN[S.type].pom > 0) && !S.apron);
+    $('genHint').textContent = S.edited
+      ? 'You have edited this profile by hand, so setup changes no longer regenerate it. Press Generate to start over from the style rules.'
+      : 'Profiles are built from turning rules in this page. Same inputs + variation number = same profile. Edit any segment on the Profile tab.';
+  }
+  function setupChanged(regenFit) {
+    if (!S.edited) generate();
+    syncSetup(); update({ editor: true, fit: regenFit !== false }); commit();
+  }
+  $('ftype').onclick = e => {
+    const t = e.target.dataset.t; if (!t) return;
+    S.type = t; [S.H, S.D] = FURN[t][S.unit];
+    S.tenonDia = gr(S.D * .4); S.tenonLen = S.unit === 'in' ? 1 : 25;
+    S.apronH = S.apronT = S.apronSet = null; S.apronTop = 0; if (!(FURN[t].pom > 0)) S.apron = false; // apron sizes follow the furniture type
+    S.edited = false; setupChanged();
+  };
+  $('units').onclick = e => {
+    const u = e.target.dataset.u; if (!u || u === S.unit) return;
+    const k = u === 'mm' ? 25.4 : 1 / 25.4;
+    ['H', 'D', 'tenonLen', 'tenonDia', 'latheL', 'latheSwing', 'apronH', 'apronT', 'apronSet', 'apronTop'].forEach(f => { if (S[f] != null) S[f] = r4(S[f] * k); });
+    S.segs.forEach(s => ['len', 'd0', 'd1', 'dx'].forEach(f => s[f] = r4(s[f] * k)));
+    // keep the exact total after conversion
+    const tot = S.segs.reduce((a, s) => a + s.len, 0); if (S.segs.length) S.segs[S.segs.length - 1].len = r4(S.segs[S.segs.length - 1].len + S.H - tot);
+    S.unit = u; syncSetup(); update({ editor: true, fit: true }); commit();
+  };
+  $('style').onchange = e => { S.style = e.target.value; S.edited = false; setupChanged(); };
+  $('wood').onchange = e => { S.wood = e.target.value; syncSetup(); update(); commit(); };
+  ['H', 'D', 'tenonLen', 'tenonDia'].forEach(k => $(k).addEventListener('input', e => {
+    const v = parseFloat(e.target.value); if (!(v > 0)) return;
+    if (S.edited && (k === 'H' || k === 'D') && S[k] > 0) { // hand-edited profile: scale it instead of regenerating
+      const f = v / S[k];
+      S.segs.forEach(s => { if (k === 'H') s.len = r4(s.len * f); else ['d0', 'd1', 'dx'].forEach(d => s[d] = r4(s[d] * f)); });
+      if (k === 'H' && S.segs.length) { const tot = S.segs.reduce((a, s) => a + s.len, 0), last = S.segs[S.segs.length - 1]; last.len = r4(last.len + v - tot); }
+    }
+    S[k] = v; setupChanged();
+  }));
+  $('qty').addEventListener('input', e => { const v = parseInt(e.target.value, 10); if (v > 0) { S.qty = v; update(); commit(); } });
+  $('seed').addEventListener('input', e => { const v = parseInt(e.target.value, 10); if (v > 0) { S.seed = v; S.edited = false; setupChanged(); } });
+  $('tenon').onchange = e => { S.tenon = e.target.checked; setupChanged(); };
+  // lathe size: blank = not set
+  ['latheL', 'latheSwing'].forEach(k => $(k).addEventListener('input', e => { const v = parseFloat(e.target.value); S[k] = v > 0 ? v : 0; update(); commit(); }));
+  ['apronH', 'apronT', 'apronSet', 'apronTop'].forEach(k => $(k).addEventListener('input', e => {
+    const v = parseFloat(e.target.value); if (!(v >= 0) || ((k === 'apronH' || k === 'apronT') && !(v > 0))) return;
+    S[k] = v; update(); commit();
+  }));
+  $('apron').onchange = e => { S.apron = e.target.checked; syncSetup(); update(); commit(); };
+  // lengthen (or shorten) the square to apron + reveal; the longest turned segment absorbs the change so the total stays the same
+  $('fitSq').onclick = () => {
+    const B = CUR.B, M = mortise(B); if (!M) return;
+    const i = M.sq.i, dl = M.needSq - S.segs[i].len, mn = step(false);
+    let j = -1; S.segs.forEach((s, k) => { if (k !== i && s.type !== 'Square' && (j < 0 || s.len > S.segs[j].len)) j = k; });
+    if (j < 0 || S.segs[j].len - dl < Math.max(mn, S.segs[j].len * .2)) { alert('Not enough length in the turned part to lengthen the square that much.'); return; }
+    S.segs[i].len = +(S.segs[i].len + dl).toFixed(6); S.segs[j].len = +(S.segs[j].len - dl).toFixed(6); // exact: total unchanged
+    S.edited = true; syncSetup(); update({ editor: true }); commit();
+  };
+  $('dice').onclick = () => { S.seed = 2 + Math.floor(Math.random() * 9998); S.edited = false; setupChanged(); };
+  $('gen').onclick = () => { S.edited = false; generate(); syncSetup(); update({ editor: true, fit: true }); commit(); };
+
+  /* ---- tabs / views ---- */
+  function showTab(t) {
+    document.querySelectorAll('#ltabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+    ['setup', 'profile', 'library'].forEach(k => $('t-' + k).classList.toggle('hidden', k !== t));
+    if (t === 'library') renderLib();
+  }
+  $('ltabs').onclick = e => { if (e.target.dataset.t) showTab(e.target.dataset.t); };
+  function showView(v) {
+    view = v;
+    document.querySelectorAll('#vtabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+    $('drawWrap').classList.toggle('hidden', v !== 'draw'); $('drawTools').classList.toggle('hidden', v !== 'draw'); $('hintDraw').classList.toggle('hidden', v !== 'draw');
+    $('gl').classList.toggle('hidden', v !== '3d'); $('hint3d').classList.toggle('hidden', v !== '3d'); $('xpng').classList.toggle('hidden', v !== '3d');
+    $('specsPane').classList.toggle('hidden', v !== 'specs');
+    hideMenu(); tip.classList.add('hidden');
+    if (v === '3d') draw3D(true); else if (v === 'draw') renderDraw(true);
+  }
+  $('vtabs').onclick = e => { if (e.target.dataset.v) showView(e.target.dataset.v); };
+  // each side panel has its own hide (button on the panel) / show (click the thin rail it leaves)
+  const panelSet = (cls, hide) => {
+    document.body.classList.toggle(cls, hide);
+    try { localStorage.setItem('lmp_' + cls, hide ? '1' : '0'); } catch (e) { }
+    applyLayout();
+    const refit = () => { if (view === 'draw') renderDraw(true); else if (view === '3d') draw3D(); };
+    refit(); setTimeout(refit, 230); // again once the slide animation has finished
+  };
+  $('app').addEventListener('transitionend', e => { if (e.target === $('app')) { if (view === 'draw') renderDraw(true); else if (view === '3d') draw3D(); } });
+  ['noleft', 'noright'].forEach(cls => { try { if (localStorage.getItem('lmp_' + cls) === '1') document.body.classList.add(cls); } catch (e) { } });
+  $('hideL').onclick = () => panelSet('noleft', true); $('showL').onclick = () => panelSet('noleft', false);
+  $('hideR').onclick = () => panelSet('noright', true); $('showR').onclick = () => panelSet('noright', false);
+  /* layout: desk (3 columns) · tablet (panel + view, Specs as a tab) · phone (one screen + bottom bar) */
+  function applyLayout() {
+    const w = window.innerWidth, mode = w <= 760 ? 'phone' : w <= 1100 ? 'tablet' : 'desk';
+    const prev = document.body.dataset.layout;
+    document.body.dataset.layout = mode;
+    const side = mode === 'desk'; // on desktop Specs always lives in the right panel (its rail brings it back)
+    const home = side ? $('right') : $('specsPane');
+    if ($('specs').parentNode !== home) home.appendChild($('specs'));
+    if (side && view === 'specs') showView('draw');
+    if (mode === 'phone' && prev !== 'phone') setMobile(view);
+    if (mode !== 'phone') document.body.dataset.mp = '';
+  }
+  function setMobile(m) {
+    document.body.dataset.mp = m === 'design' ? 'design' : 'view';
+    document.querySelectorAll('#mnav button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+    if (m !== 'design') showView(m); else { hideMenu(); tip.classList.add('hidden'); }
+  }
+  $('expToggle').onclick = () => { document.body.classList.toggle('expopen'); if (view === 'draw') renderDraw(true); else if (view === '3d') draw3D(); };
+  $('mnav').onclick = e => { const b = e.target.closest('button'); if (b) setMobile(b.dataset.m); };
+  $('theme').onclick = () => { theme = theme === 'blue' ? 'paper' : 'blue'; $('drawWrap').className = theme; $('theme').textContent = theme === 'blue' ? 'Paper' : 'Blueprint'; renderDraw(); };
+  $('fit').onclick = () => renderDraw(true);
+  window.addEventListener('resize', () => { applyLayout(); if (view === 'draw') renderDraw(true); else if (view === '3d') draw3D(); });
+
+  /* ---- trace a profile from a photo ----
+     Click the centre of the top end and of the foot; the outline is found by colour difference from the
+     background (median of the image border, threshold by Otsu), scanned across the axis at 400 stations,
+     then fitted with segments by fitProfile(). Works best: leg side-on, plain contrasting background. */
+  const TR = { img: null, url: '', pts: [], res: null, photo: null };
+  function photoSVG(B) {
+    const p = TR.photo; if (!p || !$('tracePhoto').checked) return '';
+    const len = Math.hypot(p.p1[0] - p.p0[0], p.p1[1] - p.p0[1]), k = B.total / len;
+    const u = [(p.p1[0] - p.p0[0]) / len, (p.p1[1] - p.p0[1]) / len], n = [-u[1], u[0]];
+    const a = k * u[0], b = -k * u[1], c = k * u[1], d = k * u[0], e = -k * (u[0] * p.p0[0] + u[1] * p.p0[1]), f = -k * (n[0] * p.p0[0] + n[1] * p.p0[1]);
+    return `<image href="${p.url}" x="0" y="0" width="${p.w}" height="${p.h}" opacity=".5" preserveAspectRatio="none" transform="matrix(${[a, b, c, d, e, f].map(v => v.toFixed(6)).join(' ')})"/>`;
+  }
+  function otsu(v) {
+    const mx = Math.max(1e-9, ...v), h = new Array(256).fill(0); v.forEach(x => h[Math.min(255, Math.round(x / mx * 255))]++);
+    let sum = 0; h.forEach((c, i) => { sum += i * c; });
+    let sB = 0, wB = 0, best = -1, th = 0;
+    for (let i = 0; i < 256; i++) {
+      wB += h[i]; if (!wB) continue; const wF = v.length - wB; if (!wF) break;
+      sB += i * h[i]; const bt = wB * wF * (sB / wB - (sum - sB) / wF) ** 2; if (bt > best) { best = bt; th = i; }
+    }
+    return (th + .5) / 255 * mx;
+  }
+  /* im: loaded image; p0/p1: top and foot centres in image pixels; tolFrac: fit tolerance as a fraction of the length */
+  function traceFrom(im, p0, p1, tolFrac) {
+    const IW = im.naturalWidth || im.width, IH = im.naturalHeight || im.height, k = Math.min(1, 1400 / Math.max(IW, IH));
+    const W = Math.round(IW * k), H = Math.round(IH * k), c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, W, H);
+    const D = g.getImageData(0, 0, W, H).data;
+    const px = (x, y) => { x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x >= W || y >= H) return null; const i = (y * W + x) * 4; return [D[i], D[i + 1], D[i + 2]]; };
+    const bd = []; for (let x = 0; x < W; x += 2) bd.push(px(x, 0), px(x, H - 1)); for (let y = 0; y < H; y += 2) bd.push(px(0, y), px(W - 1, y));
+    const med = j => { const a = bd.map(p => p[j]).sort((x, y) => x - y); return a[a.length >> 1]; }, bg = [med(0), med(1), med(2)];
+    const dist = p => p ? Math.hypot(p[0] - bg[0], p[1] - bg[1], p[2] - bg[2]) : 0;
+    const a = [p0[0] * k, p0[1] * k], b = [p1[0] * k, p1[1] * k], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (len < 20) return null;
+    const u = [(b[0] - a[0]) / len, (b[1] - a[1]) / len], n = [-u[1], u[0]], maxR = len * .3;
+    const samp = []; for (let i = 0; i <= 60; i++) for (let j = -30; j <= 30; j++) { const t = i / 60 * len, s = j / 30 * maxR; samp.push(dist(px(a[0] + u[0] * t + n[0] * s, a[1] + u[1] * t + n[1] * s))); }
+    const thr = otsu(samp), N = 400, rl = [], rr = [];
+    for (let i = 0; i <= N; i++) {
+      const t = (.004 + .992 * i / N) * len, cx = a[0] + u[0] * t, cy = a[1] + u[1] * t; // stay just inside the ends
+      const edge = sg => { let last = 0, miss = 0; for (let s = 0; s <= maxR; s += .5) { if (dist(px(cx + n[0] * s * sg, cy + n[1] * s * sg)) > thr) { last = s; miss = 0; } else if (++miss > 6) break; } return last; };
+      rl.push(edge(1)); rr.push(edge(-1));
+    }
+    let r = rl.map((L, i) => { const R = rr[i]; return L > 0 && R > 0 && Math.abs(L - R) < .2 * Math.max(L, R) ? (L + R) / 2 : Math.min(L || R, R || L); });
+    r = r.map((_, i) => { const w = r.slice(Math.max(0, i - 3), i + 4).sort((x, y) => x - y); return w[w.length >> 1]; }); // median filter
+    const Lt = S.H, sc = Lt / len, rm = r.map(v => v * sc);
+    const tol = Math.max(Lt * tolFrac, U() === 'in' ? 1 / 64 : .4);
+    const segs = finishTrace(fitProfile(rm, Lt, tol), Lt);
+    return { segs, rm, Lt, k, a, u, n, sc };
+  }
+  function finishTrace(raw, Lt) {
+    const mn = step(false), maxD = Math.max(...raw.flatMap(s => [s.d0, s.d1, s.dx || 0]));
+    const out = [];
+    raw.forEach(s => { if (out.length && s.len < 2 * mn) out[out.length - 1].len += s.len; else out.push(Object.assign({}, s)); });
+    out.forEach((s, i) => {
+      ['d0', 'd1', 'dx'].forEach(f => { s[f] = s[f] ? gr(s[f]) : 0; });
+      s.len = gr(s.len);
+      if (s.type === 'Cylinder') s.d1 = s.d0;
+      if (s.type in XL && !validCurve(s)) { s.type = Math.abs(s.d0 - s.d1) < 1e-9 ? 'Cylinder' : 'Taper'; s.dx = 0; }
+      if (i === 0 && FURN[S.type].pom > 0 && (s.type === 'Cylinder' || s.type === 'Taper') && Math.max(s.d0, s.d1) >= maxD * .95) { s.type = 'Square'; s.d0 = s.d1 = gr(maxD); }
+      const nm = { Square: 'Pommel (square)', Cylinder: s.len < (U() === 'in' ? .3 : 8) ? 'Fillet' : 'Column', Taper: 'Taper', Bead: 'Bead', Cove: 'Cove', Vase: 'Vase' };
+      Object.assign(s, { id: uid(), name: nm[s.type] });
+    });
+    const tot = out.reduce((t, s) => t + s.len, 0); let li = 0; out.forEach((s, i) => { if (s.len > out[li].len) li = i; });
+    out[li].len = r4(out[li].len + Lt - tot);
+    return out;
+  }
+  function applyTrace(res) {
+    const maxD = Math.max(...res.segs.flatMap(s => [s.d0, s.d1, s.dx || 0]));
+    S.D = gr(maxD); S.segs = res.segs; S.edited = true; S.name = 'Traced leg';
+    syncSetup(); update({ editor: true, fit: true }); commit();
+  }
+  const tcv = $('traceCv');
+  function traceView() { // image -> canvas mapping
+    const im = TR.img, dpr = window.devicePixelRatio || 1, W = tcv.clientWidth * dpr, H = tcv.clientHeight * dpr;
+    const s = Math.min(W / im.naturalWidth, H / im.naturalHeight) * .96;
+    return { s, ox: (W - im.naturalWidth * s) / 2, oy: (H - im.naturalHeight * s) / 2, dpr, W, H };
+  }
+  function drawTrace() {
+    if (!TR.img) return;
+    const V = traceView(); tcv.width = V.W; tcv.height = V.H;
+    const g = tcv.getContext('2d'); g.clearRect(0, 0, V.W, V.H);
+    g.drawImage(TR.img, V.ox, V.oy, TR.img.naturalWidth * V.s, TR.img.naturalHeight * V.s);
+    const C = q => [V.ox + q[0] * V.s, V.oy + q[1] * V.s];
+    g.lineWidth = 2 * V.dpr;
+    if (TR.pts.length === 2) { g.strokeStyle = '#ff9a6b'; g.setLineDash([8 * V.dpr, 5 * V.dpr]); g.beginPath(); g.moveTo(...C(TR.pts[0])); g.lineTo(...C(TR.pts[1])); g.stroke(); g.setLineDash([]); }
+    TR.pts.forEach((p, i) => { const [x, y] = C(p); g.fillStyle = i ? '#7fd0ff' : '#ffcf7a'; g.beginPath(); g.arc(x, y, 6 * V.dpr, 0, TAU); g.fill(); g.fillStyle = '#fff'; g.font = `${12 * V.dpr}px sans-serif`; g.fillText(i ? 'foot' : 'top', x + 9 * V.dpr, y - 9 * V.dpr); });
+    if (TR.res) { // fitted outline, both sides, in image pixels
+      const R = TR.res, toImg = (z, r) => { const t = z / R.sc, s = r / R.sc; return [(R.a[0] + R.u[0] * t + R.n[0] * s) / R.k, (R.a[1] + R.u[1] * t + R.n[1] * s) / R.k]; };
+      let z = 0; const pts = []; // laid out without the stock cap (the traced stock may be bigger than the current one)
+      R.segs.forEach(s => { const o = Object.assign({}, s, { z0: z, z1: z + s.len }); if (s.type === 'Square' || s.type === 'Cylinder') o.d1 = o.d0; pts.push(...segPts(o)); z += s.len; });
+      g.strokeStyle = '#3ce07a'; [1, -1].forEach(sg => { g.beginPath(); pts.forEach((p, i) => { const q = C(toImg(p[0], sg * p[1])); i ? g.lineTo(...q) : g.moveTo(...q); }); g.stroke(); });
+    }
+  }
+  const traceMsg = s => { $('traceMsg').innerHTML = s || (TR.pts.length === 0 ? 'Click the <b>centre of the top end</b> of the leg in the photo.' : TR.pts.length === 1 ? 'Now click the <b>centre of the foot</b> (bottom end).' : `Press <b>Trace</b>. The leg will be ${fmt(S.H)} ${U()} long (Setup → Overall length).`); };
+  function openTrace(im, url) {
+    TR.img = im; TR.url = url; TR.pts = []; TR.res = null;
+    if (document.body.dataset.layout === 'phone') setMobile('draw'); else showView('draw');
+    $('traceUI').classList.remove('hidden'); $('traceRun').disabled = true; $('traceUse').disabled = true;
+    traceMsg(); requestAnimationFrame(drawTrace);
+  }
+  const closeTrace = () => { $('traceUI').classList.add('hidden'); TR.img = null; };
+  $('traceBtn').onclick = () => $('traceFile').click();
+  $('traceFile').onchange = e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    const url = URL.createObjectURL(f), im = new Image();
+    im.onload = () => openTrace(im, url); im.onerror = () => alert('Could not read that image.'); im.src = url;
+  };
+  tcv.addEventListener('pointerdown', e => {
+    if (!TR.img || TR.pts.length >= 2) return;
+    const V = traceView(), r = tcv.getBoundingClientRect();
+    const x = ((e.clientX - r.left) * V.dpr - V.ox) / V.s, y = ((e.clientY - r.top) * V.dpr - V.oy) / V.s;
+    if (x < 0 || y < 0 || x > TR.img.naturalWidth || y > TR.img.naturalHeight) return;
+    TR.pts.push([x, y]); $('traceRun').disabled = TR.pts.length < 2; traceMsg(); drawTrace();
+  });
+  $('traceReset').onclick = () => { TR.pts = []; TR.res = null; $('traceRun').disabled = $('traceUse').disabled = true; traceMsg(); drawTrace(); };
+  $('traceRun').onclick = () => {
+    TR.res = traceFrom(TR.img, TR.pts[0], TR.pts[1], +$('traceTol').value);
+    if (!TR.res || !TR.res.segs.length) { traceMsg('Could not find the leg. Pick the two ends further apart, or use a photo on a plain background.'); return; }
+    $('traceUse').disabled = false; drawTrace();
+    traceMsg(`Found <b>${TR.res.segs.length} segments</b> (green). Use it, or change Detail and press Trace again.`);
+  };
+  $('traceTol').onchange = () => { if (TR.res) $('traceRun').onclick(); };
+  $('traceUse').onclick = () => {
+    applyTrace(TR.res);
+    TR.photo = { url: TR.url, w: TR.img.naturalWidth, h: TR.img.naturalHeight, p0: TR.pts[0], p1: TR.pts[1] };
+    $('tracePhotoRow').classList.remove('hidden'); $('tracePhoto').checked = true;
+    closeTrace(); renderDraw(true);
+  };
+  $('traceCancel').onclick = closeTrace;
+  $('tracePhoto').onchange = () => renderDraw();
+  window.addEventListener('resize', () => { if (TR.img) drawTrace(); });
+
+  /* ---- exports ---- */
+  $('xsvg').onclick = () => download(slug() + '.svg', makeSVG(CUR.B, CUR.I), 'image/svg+xml');
+  $('xdxf').onclick = () => download(slug() + '.dxf', makeDXF(CUR.B, CUR.I), 'application/dxf');
+  $('xplt').onclick = () => download(slug() + '.plt', makeHPGL(CUR.B, CUR.I), 'application/vnd.hp-hpgl');
+  const syncPdfMode = () => { const m = $('pdfmode').value; $('roll').classList.toggle('hidden', m !== 'plotter'); $('paper').classList.toggle('hidden', m === 'plotter'); };
+  $('pdfmode').addEventListener('change', syncPdfMode); syncPdfMode();
+  const templateBlob = () => new Blob([makeTemplate(CUR.B, CUR.I, $('paper').value, renderUpright)], { type: 'application/pdf' });
+  $('xpdf').onclick = () => {
+    const mode = $('pdfmode').value;
+    if (mode === 'plotter') {
+      const r = makePlotter(CUR.B, CUR.I, +$('roll').value);
+      if (r.need) return alert(`The drawing needs a roll at least ${r.need.toFixed(1)} in wide. Pick a wider roll.`);
+      return download(slug() + '-plotter-' + $('roll').value + 'in.pdf', new Blob([r], { type: 'application/pdf' }));
+    }
+    if (mode === 'template') download(slug() + '-template-' + $('paper').value.toLowerCase() + '.pdf', templateBlob());
+    else download(slug() + (mode === 'full' ? '-full-size' : '') + '.pdf', new Blob([makePDF(CUR.B, CUR.I, mode, renderBand)], { type: 'application/pdf' }));
+  };
+  // Opens the tiled template in the browser's PDF viewer, ready to print at 100%.
+  $('xprint').onclick = () => {
+    const url = URL.createObjectURL(templateBlob());
+    const w = window.open(url, '_blank');
+    if (!w) download(slug() + '-template-' + $('paper').value.toLowerCase() + '.pdf', templateBlob());
+    setTimeout(() => URL.revokeObjectURL(url), 120000);
+  };
+  $('xpng').onclick = () => { draw3D(true); $('gl').toBlob(b => download(slug() + '-3d.png', b)); };
+
+  /* ---- library ---- */
+  const getLib = () => { try { return JSON.parse(localStorage.getItem(LIB_KEY) || '[]'); } catch (e) { return []; } };
+  const setLib = l => localStorage.setItem(LIB_KEY, JSON.stringify(l));
+  function renderLib() {
+    const l = getLib();
+    $('lib').innerHTML = l.length ? l.map(d => `<div class="lib" data-id="${d.id}"><div><b>${escH(d.data.name || 'Untitled')}</b><small>${escH(d.data.style)} · ${escH(d.data.type)} · ${new Date(d.ts).toLocaleString()}</small></div><button data-a="load">Load</button><button data-a="del" title="Delete">✕</button></div>`).join('') : '<p class="hint">No saved designs yet.</p>';
+  }
+  $('save').onclick = () => { const l = getLib(); l.unshift({ id: uid(), ts: Date.now(), data: JSON.parse(JSON.stringify(S)) }); setLib(l); renderLib(); };
+  $('lib').onclick = e => {
+    const a = e.target.dataset.a, row = e.target.closest('.lib'); if (!a || !row) return;
+    const l = getLib(), d = l.find(x => x.id === row.dataset.id); if (!d) return;
+    if (a === 'load') { S = Object.assign(defaults(), d.data); syncSetup(); update({ editor: true, fit: true }); commit(); }
+    if (a === 'del' && confirm(`Delete “${d.data.name || 'Untitled'}” from the library?`)) { setLib(l.filter(x => x !== d)); renderLib(); }
+  };
+  $('expJ').onclick = () => download('lathemaster-library.json', JSON.stringify({ format: 'lathemaster-local', version: 1, designs: getLib(), current: S }, null, 1), 'application/json');
+  $('impJ').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    f.text().then(txt => {
+      const j = JSON.parse(txt);
+      const list = Array.isArray(j) ? j : (j.designs || []);
+      const ok = list.filter(d => d && d.data && Array.isArray(d.data.segs)).map(d => ({ id: uid(), ts: d.ts || Date.now(), data: d.data }));
+      if (j.segs) ok.push({ id: uid(), ts: Date.now(), data: j });
+      setLib([...ok, ...getLib()]); renderLib(); alert(`Imported ${ok.length} design(s).`);
+    }).catch(err => alert('Import failed: ' + err.message));
+    e.target.value = '';
+  };
+
+  /* ---- 3D (WebGL, procedural wood) ---- */
+  const G = { yaw: .7, pitch: .15, dist: 2.3, n: 0, dirty: true };
+  const VS = 'attribute vec3 aP;attribute vec3 aN;uniform mat4 uM;varying vec3 vP;varying vec3 vN;void main(){vP=aP;vN=aN;gl_Position=uM*vec4(aP,1.0);}';
+  const FS = `precision highp float;varying vec3 vP;varying vec3 vN;uniform vec3 uA;uniform vec3 uB;uniform vec3 uEye;uniform vec3 uL1;uniform vec3 uL2;uniform float uF;uniform float uS;
+float h(vec3 p){p=fract(p*0.3183099+0.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float n3(vec3 x){vec3 i=floor(x);vec3 f=fract(x);f=f*f*(3.0-2.0*f);
+return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){float v=0.0;float a=0.5;for(int i=0;i<4;i++){v+=a*n3(p);p*=2.03;a*=0.5;}return v;}
+void main(){vec3 N=normalize(vN);vec3 q=vP*uS;
+float d=length(q.xz-vec2(-4.0,2.5));
+d+=fbm(vec3(q.x*0.9,q.y*0.06,q.z*0.9))*0.55+0.25*sin(q.y*0.35+fbm(q*0.2)*3.0);
+float r=fract(d*uF);
+float late=smoothstep(0.55,0.8,r)*(1.0-smoothstep(0.92,1.0,r));
+float fib=n3(vec3(q.x*45.0,q.y*1.2,q.z*45.0));
+vec3 col=mix(uA,uB,clamp(late*0.85+(fbm(q*vec3(5.0,0.25,5.0))-0.5)*0.35,0.0,1.0));
+col*=0.9+0.12*fib;
+vec3 V=normalize(uEye-vP);vec3 L1=normalize(uL1);vec3 L2=normalize(uL2);
+float dif=max(dot(N,L1),0.0)*0.95+max(dot(N,L2),0.0)*0.35+0.18+0.08*N.y;
+float sp=pow(max(dot(N,normalize(L1+V)),0.0),48.0)*0.22;float rim=pow(1.0-max(dot(N,V),0.0),3.0)*0.12;
+vec3 c=col*dif+vec3(sp+rim);gl_FragColor=vec4(pow(max(c,0.0),vec3(1.0/2.2)),1.0);}`;
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const nrm = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
+  function persp(fov, a, n, f) { const t = 1 / Math.tan(fov / 2); return [t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]; }
+  function lookAt(e, c, u) { const z = nrm(sub(e, c)), x = nrm(cross(u, z)), y = cross(z, x); return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]; }
+  function mul(a, b) { const o = new Array(16).fill(0); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; }
+  function init3D() {
+    if (G.gl || G.fail) return !!G.gl;
+    const c = $('gl'), gl = c.getContext('webgl', { antialias: true, preserveDrawingBuffer: true });
+    if (!gl) { G.fail = true; $('hint3d').textContent = 'WebGL is not available in this browser.'; return false; }
+    const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    const p = gl.createProgram();
+    gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    Object.assign(G, { gl, p, buf: gl.createBuffer(), aP: gl.getAttribLocation(p, 'aP'), aN: gl.getAttribLocation(p, 'aN') });
+    ['uM', 'uA', 'uB', 'uEye', 'uF', 'uS', 'uL1', 'uL2'].forEach(u => G[u] = gl.getUniformLocation(p, u));
+    let d = null;
+    const P3 = new Map(); let pd = 0;
+    const two = () => { const [a, b] = [...P3.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
+    c.addEventListener('pointerdown', e => {
+      P3.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { c.setPointerCapture(e.pointerId); } catch (_) { }
+      if (P3.size === 2) { pd = two(); d = null; return; }
+      d = { x: e.clientX, y: e.clientY }; c.style.cursor = 'grabbing';
+    });
+    const end3 = e => { P3.delete(e.pointerId); if (P3.size < 2) pd = 0; d = null; c.style.cursor = ''; };
+    c.addEventListener('pointercancel', end3);
+    c.addEventListener('pointermove', e => {
+      if (P3.has(e.pointerId)) P3.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pd && P3.size === 2) { const nd = two(); G.dist = Math.max(.6, Math.min(8, G.dist * pd / nd)); pd = nd; draw3D(); return; }
+      if (!d) return; G.yaw -= (e.clientX - d.x) * .01; G.pitch = Math.max(-1.4, Math.min(1.4, G.pitch + (e.clientY - d.y) * .01)); d = { x: e.clientX, y: e.clientY }; draw3D(); });
+    c.addEventListener('pointerup', end3);
+    c.addEventListener('wheel', e => { e.preventDefault(); G.dist = Math.max(.6, Math.min(8, G.dist * Math.exp(e.deltaY * .0015))); draw3D(); }, { passive: false });
+    return true;
+  }
+  function ensureMesh(rebuild) {
+    const gl = G.gl;
+    if (rebuild || G.dirty) {
+      const data = meshArray(CUR.B, 64);
+      gl.bindBuffer(gl.ARRAY_BUFFER, G.buf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      G.n = data.length / 6; G.dirty = false;
+    }
+  }
+  function ortho(l, r, b, t, n, f) { return [2 / (r - l), 0, 0, 0, 0, 2 / (t - b), 0, 0, 0, 0, -2 / (f - n), 0, -(r + l) / (r - l), -(t + b) / (t - b), -(f + n) / (f - n), 1]; }
+  /* Offscreen render for the shop drawing: leg lying horizontally (top end on the left),
+     orthographic, framed to the band so it lines up with the drawing above it. */
+  function renderBand(wPx, hPx, band) {
+    const Lt = CUR.B.total;
+    // band in model units -> normalized mesh units (leg length = 1, centred). Screen right = toward the foot.
+    const hh = (band.y1 - band.y0) / Lt / 2;
+    // face-on (yaw 0): a square section shows its true side, the same width as in the drawing above
+    return renderOrtho(wPx, hPx, [(band.x0 - Lt / 2) / Lt, (band.x1 - Lt / 2) / Lt, -hh, hh], [1, 0, 0], 0);
+  }
+  /* Upright render (top end up) for the template cover: the leg fills the height, centred. */
+  function renderUpright(wPx, hPx) {
+    const hw0 = S.D / 2 / CUR.B.total * 1.45, hh = Math.max(.53, hw0 * hPx / wPx), hw = hh * wPx / hPx;
+    return renderOrtho(wPx, hPx, [-hw, hw, -hh, hh], [0, 1, 0]);
+  }
+  function renderOrtho(wPx, hPx, box, up, yaw) {
+    try {
+      if (!init3D()) return null;
+      const gl = G.gl, c = gl.canvas;
+      ensureMesh(true);
+      const ow = c.width, oh = c.height;
+      const max = gl.getParameter(gl.MAX_VIEWPORT_DIMS), k = Math.min(1, max[0] / wPx, max[1] / hPx);
+      wPx = Math.max(1, Math.floor(wPx * k)); hPx = Math.max(1, Math.floor(hPx * k));
+      c.width = wPx; c.height = hPx;
+      const p = yaw == null ? .42 : yaw, e = [3 * Math.sin(p), 0, 3 * Math.cos(p)];
+      const M = mul(ortho(box[0], box[1], box[2], box[3], .1, 10), lookAt(e, [0, 0, 0], up));
+      drawWith(M, e, [wPx, hPx], [1, 1, 1], [.9, .35, .8], [-.6, -.5, .3]);
+      const url = c.toDataURL('image/jpeg', .9);
+      c.width = ow; c.height = oh;
+      if (view === '3d') draw3D();
+      return { w: wPx, h: hPx, data: atob(url.split(',')[1]) };
+    } catch (err) { console.warn('render for PDF failed', err); return null; }
+  }
+  function drawWith(M, e, size, bg, l1, l2) {
+    const gl = G.gl;
+    gl.viewport(0, 0, size[0], size[1]); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (!G.n) return;
+    gl.enable(gl.DEPTH_TEST); gl.useProgram(G.p);
+    gl.uniformMatrix4fv(G.uM, false, new Float32Array(M));
+    const wd = WOODS[S.wood], lin = a => a.map(v => Math.pow(v, 2.2));
+    gl.uniform3fv(G.uA, lin(wd.a)); gl.uniform3fv(G.uB, lin(wd.b)); gl.uniform3fv(G.uEye, e);
+    gl.uniform3fv(G.uL1, l1); gl.uniform3fv(G.uL2, l2);
+    gl.uniform1f(G.uF, wd.f); gl.uniform1f(G.uS, U() === 'in' ? CUR.B.total : CUR.B.total / 25.4);
+    gl.bindBuffer(gl.ARRAY_BUFFER, G.buf);
+    gl.enableVertexAttribArray(G.aP); gl.vertexAttribPointer(G.aP, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(G.aN); gl.vertexAttribPointer(G.aN, 3, gl.FLOAT, false, 24, 12);
+    gl.drawArrays(gl.TRIANGLES, 0, G.n);
+  }
+  function draw3D(rebuild) {
+    if (!init3D()) return;
+    const gl = G.gl, c = gl.canvas, dpr = window.devicePixelRatio || 1;
+    ensureMesh(rebuild);
+    const w = Math.max(1, c.clientWidth * dpr | 0), h = Math.max(1, c.clientHeight * dpr | 0);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    const e = [G.dist * Math.cos(G.pitch) * Math.sin(G.yaw), G.dist * Math.sin(G.pitch), G.dist * Math.cos(G.pitch) * Math.cos(G.yaw)];
+    drawWith(mul(persp(.56, w / h, .05, 50), lookAt(e, [0, 0, 0], [0, 1, 0])), e, [w, h], [.95, .95, .93], [.55, .75, .9], [-.8, .25, -.5]);
+  }
+
+  /* ---- boot ---- */
+  try { const j = localStorage.getItem(CUR_KEY); if (j) { const d = JSON.parse(j); if (d && Array.isArray(d.segs)) S = Object.assign(defaults(), d); } } catch (e) { S = null; }
+  if (!S) { S = defaults(); generate(); }
+  if (!S.segs.length) generate();
+  $('paper').value = S.unit === 'mm' ? 'A4' : 'Letter';
+  syncSetup(); CUR = { B: build(S.segs) }; CUR.I = compute(CUR.B);
+  renderEditor(); applyLayout(); update({ fit: true, editor: true }); commit(); setEdit(editOn);
+  window.LMP = { get S() { return S; }, get CUR() { return CUR; }, update, draw3D, renderBand, renderUpright, makePDF, makeDXF, makeSVG, traceFrom, applyTrace, TR, openTrace }; // for debugging
+})();
+if (typeof module !== 'undefined') module.exports = { defaults, generate, build, capToStock, fitProfile, mortise, shop, segPts, compute, makePDF, makeTemplate, templateLayout, makePlotter, makeHPGL, makeDXF, makeSVG, meshArray, STYLES, FURN, setS: s => { S = s; }, getS: () => S };
+</script>
+</body>
+</html>
